@@ -1,10 +1,12 @@
 ---
-title: Soragram
-emoji: 🌖
-colorFrom: green
-colorTo: gray
+title: soragram
+emoji: 🐳
+colorFrom: purple
+colorTo: red
 sdk: static
 pinned: false
+tags:
+  - deepsite
 ---
 
 Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
