@@ -1,501 +1,823 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SoraGram - AI-Powered Image Sharing</title>
+    <title>Mr.FLEN | Experimental Music</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        :root {
+            --primary: #6d28d9;
+            --secondary: #3b82f6;
+            --accent: #a855f7;
         }
-        .post-image {
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .logo-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .waveform {
+            height: 60px;
+            background: linear-gradient(90deg, #333 0%, #555 50%, #333 100%);
+            background-size: 200% 100%;
+            animation: waveformAnimation 2s linear infinite;
+        }
+        
+        @keyframes waveformAnimation {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(109, 40, 217, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
+        }
+        
+        .album-art {
             transition: transform 0.3s ease;
         }
-        .post-image:hover {
+        
+        .album-art:hover {
             transform: scale(1.03);
         }
-        .rating-stars {
-            color: #fbbf24;
+        
+        .progress-bar {
+            height: 4px;
+            background-color: #333;
+            border-radius: 2px;
         }
-        .prompt-refiner {
-            min-height: 150px;
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 30%;
         }
-        .tab-content {
-            display: none;
+        
+        .volume-bar {
+            height: 4px;
+            background-color: #333;
+            border-radius: 2px;
+            width: 80px;
         }
-        .tab-content.active {
-            display: block;
+        
+        .volume-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 70%;
         }
-        .skeleton {
-            animation: pulse 2s infinite ease-in-out;
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        @keyframes pulse {
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+        
+        /* Audio player animation */
+        .audio-wave {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+        }
+        
+        .audio-wave div {
+            width: 3px;
+            border-radius: 2px;
+            background: linear-gradient(to top, var(--primary), var(--accent));
+            animation: audioWave 1.8s infinite ease-in-out;
+        }
+        
+        .audio-wave div:nth-child(1) {
+            height: 8px;
+            animation-delay: 0.1s;
+        }
+        
+        .audio-wave div:nth-child(2) {
+            height: 12px;
+            animation-delay: 0.3s;
+        }
+        
+        .audio-wave div:nth-child(3) {
+            height: 16px;
+            animation-delay: 0.6s;
+        }
+        
+        .audio-wave div:nth-child(4) {
+            height: 12px;
+            animation-delay: 0.3s;
+        }
+        
+        .audio-wave div:nth-child(5) {
+            height: 8px;
+            animation-delay: 0.1s;
+        }
+        
+        @keyframes audioWave {
             0%, 100% {
-                opacity: 1;
+                transform: scaleY(0.8);
             }
             50% {
-                opacity: 0.5;
+                transform: scaleY(1.2);
             }
         }
     </style>
 </head>
-<body class="gradient-bg min-h-screen">
-    <!-- Header -->
-    <header class="bg-white shadow-sm sticky top-0 z-10">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <i class="fas fa-camera-retro text-2xl text-purple-600"></i>
-                <h1 class="text-xl font-bold text-gray-800">SoraGram</h1>
-            </div>
-            <div class="hidden md:flex items-center space-x-4">
-                <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
-                    <i class="fas fa-plus mr-2"></i> Generate
-                </button>
-                <div class="relative">
-                    <input type="text" placeholder="Search prompts..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
-                </div>
-            </div>
-            <div class="flex items-center space-x-3">
-                <button class="md:hidden text-gray-600">
-                    <i class="fas fa-search text-xl"></i>
-                </button>
-                <button class="md:hidden text-gray-600">
-                    <i class="fas fa-plus text-xl"></i>
-                </button>
-                <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white">
-                    <i class="fas fa-user"></i>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-6">
-        <!-- Tabs Navigation -->
-        <div class="bg-white rounded-lg shadow mb-6">
-            <div class="flex border-b">
-                <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition active" data-tab="feed">
-                    <i class="fas fa-home mr-2"></i> Feed
-                </button>
-                <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition" data-tab="trending">
-                    <i class="fas fa-fire mr-2"></i> Trending
-                </button>
-                <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition" data-tab="prompt-guide">
-                    <i class="fas fa-lightbulb mr-2"></i> Prompt Guide
-                </button>
-                <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition" data-tab="refiner">
-                    <i class="fas fa-magic mr-2"></i> Prompt Refiner
-                </button>
-            </div>
-        </div>
-
-        <!-- Tab Contents -->
-        <div class="tab-content active" id="feed">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Sample Post 1 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="relative">
-                        <img src="https://source.unsplash.com/random/600x600/?fantasy" alt="AI generated image" class="w-full h-64 object-cover post-image">
-                        <div class="absolute top-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-sm">
-                            <i class="fas fa-star mr-1"></i> 8.7
+<body class="dark:bg-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-80 backdrop-blur-md fixed w-full z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="h-8 w-8 rounded-full gradient-bg flex items-center justify-center">
+                            <span class="logo-font text-white text-xs">MF</span>
                         </div>
+                        <span class="logo-font text-white ml-2 text-xl">Mr.<span class="gradient-text">FLEN</span></span>
                     </div>
-                    <div class="p-4">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-semibold text-gray-800">Mystical Forest at Dusk</h3>
-                            <div class="flex items-center">
-                                <i class="fas fa-heart text-red-500 mr-1"></i>
-                                <span class="text-gray-600">142</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm mb-3">"A magical forest with glowing mushrooms and fireflies, cinematic lighting, ultra HD"</p>
-                        <div class="flex justify-between items-center">
-                            <div class="flex items-center">
-                                <img src="https://source.unsplash.com/random/40x40/?portrait" alt="User" class="w-6 h-6 rounded-full mr-2">
-                                <span class="text-gray-700 text-sm">@ai_artist</span>
-                            </div>
-                            <span class="text-gray-500 text-xs">2h ago</span>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                            <a href="#music" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Music</a>
+                            <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                            <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Sample Post 2 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="relative">
-                        <img src="https://source.unsplash.com/random/600x600/?cyberpunk" alt="AI generated image" class="w-full h-64 object-cover post-image">
-                        <div class="absolute top-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-sm">
-                            <i class="fas fa-star mr-1"></i> 9.2
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-semibold text-gray-800">Neon Cityscape</h3>
-                            <div class="flex items-center">
-                                <i class="fas fa-heart text-red-500 mr-1"></i>
-                                <span class="text-gray-600">256</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm mb-3">"Cyberpunk metropolis with flying cars, neon signs in Japanese, rain-soaked streets reflecting colorful lights"</p>
-                        <div class="flex justify-between items-center">
-                            <div class="flex items-center">
-                                <img src="https://source.unsplash.com/random/40x40/?man" alt="User" class="w-6 h-6 rounded-full mr-2">
-                                <span class="text-gray-700 text-sm">@future_visions</span>
-                            </div>
-                            <span class="text-gray-500 text-xs">5h ago</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sample Post 3 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                    <div class="relative">
-                        <img src="https://source.unsplash.com/random/600x600/?portrait" alt="AI generated image" class="w-full h-64 object-cover post-image">
-                        <div class="absolute top-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-sm">
-                            <i class="fas fa-star mr-1"></i> 7.5
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-semibold text-gray-800">Surreal Portrait</h3>
-                            <div class="flex items-center">
-                                <i class="fas fa-heart text-red-500 mr-1"></i>
-                                <span class="text-gray-600">98</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-600 text-sm mb-3">"Beautiful woman with galaxy eyes and floral hair, hyper-realistic, studio lighting, 8k resolution"</p>
-                        <div class="flex justify-between items-center">
-                            <div class="flex items-center">
-                                <img src="https://source.unsplash.com/random/40x40/?woman" alt="User" class="w-6 h-6 rounded-full mr-2">
-                                <span class="text-gray-700 text-sm">@digital_dreamer</span>
-                            </div>
-                            <span class="text-gray-500 text-xs">1d ago</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Trending Tab -->
-        <div class="tab-content" id="trending">
-            <div class="bg-white rounded-lg shadow p-4 mb-6">
-                <div class="flex flex-wrap gap-2 mb-4">
-                    <button class="filter-btn px-3 py-1 bg-purple-600 text-white rounded-full text-sm" data-rating="all">All Ratings</button>
-                    <button class="filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm" data-rating="9">9+</button>
-                    <button class="filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm" data-rating="8">8+</button>
-                    <button class="filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm" data-rating="7">7+</button>
-                    <button class="filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm" data-rating="6">6+</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 trending-posts">
-                    <!-- Trending Post 1 -->
-                    <div class="bg-gray-50 rounded-lg p-3 border border-gray-200" data-rating="9.2">
-                        <div class="relative mb-2">
-                            <img src="https://source.unsplash.com/random/300x300/?underwater" alt="Trending image" class="w-full h-40 object-cover rounded-lg">
-                            <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
-                                <i class="fas fa-star mr-1"></i> 9.2
-                            </div>
-                        </div>
-                        <h4 class="font-medium text-gray-800 text-sm truncate">Underwater Coral Kingdom</h4>
-                        <p class="text-gray-500 text-xs truncate mb-2">"Vibrant coral reef with tropical fish, sun rays piercing through water"</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-purple-600 text-xs">@ocean_explorer</span>
-                            <span class="text-gray-400 text-xs">1.2k likes</span>
-                        </div>
-                    </div>
-
-                    <!-- Trending Post 2 -->
-                    <div class="bg-gray-50 rounded-lg p-3 border border-gray-200" data-rating="8.7">
-                        <div class="relative mb-2">
-                            <img src="https://source.unsplash.com/random/300x300/?mountain" alt="Trending image" class="w-full h-40 object-cover rounded-lg">
-                            <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
-                                <i class="fas fa-star mr-1"></i> 8.7
-                            </div>
-                        </div>
-                        <h4 class="font-medium text-gray-800 text-sm truncate">Snowy Mountain Peak</h4>
-                        <p class="text-gray-500 text-xs truncate mb-2">"Majestic Himalayan mountains at sunrise, ultra realistic 8k"</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-purple-600 text-xs">@nature_lover</span>
-                            <span class="text-gray-400 text-xs">980 likes</span>
-                        </div>
-                    </div>
-
-                    <!-- Trending Post 3 -->
-                    <div class="bg-gray-50 rounded-lg p-3 border border-gray-200" data-rating="9.5">
-                        <div class="relative mb-2">
-                            <img src="https://source.unsplash.com/random/300x300/?cat" alt="Trending image" class="w-full h-40 object-cover rounded-lg">
-                            <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
-                                <i class="fas fa-star mr-1"></i> 9.5
-                            </div>
-                        </div>
-                        <h4 class="font-medium text-gray-800 text-sm truncate">Fluffy Cosmic Cat</h4>
-                        <p class="text-gray-500 text-xs truncate mb-2">"Adorable kitten with galaxy fur pattern, studio lighting, 4k"</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-purple-600 text-xs">@pet_artist</span>
-                            <span class="text-gray-400 text-xs">2.4k likes</span>
-                        </div>
-                    </div>
-
-                    <!-- Trending Post 4 -->
-                    <div class="bg-gray-50 rounded-lg p-3 border border-gray-200" data-rating="7.8">
-                        <div class="relative mb-2">
-                            <img src="https://source.unsplash.com/random/300x300/?abstract" alt="Trending image" class="w-full h-40 object-cover rounded-lg">
-                            <div class="absolute bottom-2 right-2 bg-black bg-opacity-50 text-white px-2 py-1 rounded-full text-xs">
-                                <i class="fas fa-star mr-1"></i> 7.8
-                            </div>
-                        </div>
-                        <h4 class="font-medium text-gray-800 text-sm truncate">Abstract Color Explosion</h4>
-                        <p class="text-gray-500 text-xs truncate mb-2">"Vibrant liquid colors mixing in zero gravity, high detail"</p>
-                        <div class="flex justify-between items-center">
-                            <span class="text-purple-600 text-xs">@abstract_ai</span>
-                            <span class="text-gray-400 text-xs">750 likes</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Prompt Guide Tab -->
-        <div class="tab-content" id="prompt-guide">
-            <div class="bg-white rounded-lg shadow p-6">
-                <h2 class="text-2xl font-bold text-gray-800 mb-4">Crafting the Perfect Sora Prompt</h2>
-                
-                <div class="mb-6">
-                    <h3 class="text-lg font-semibold text-purple-600 mb-2">1. Start with the Main Subject</h3>
-                    <p class="text-gray-700 mb-2">Clearly describe what you want to see. Be specific about:</p>
-                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
-                        <li>Objects, people, or scenes</li>
-                        <li>Key features or characteristics</li>
-                        <li>Actions or interactions</li>
-                    </ul>
-                    <div class="bg-gray-50 p-3 rounded-lg mt-2 border-l-4 border-purple-500">
-                        <p class="text-sm text-gray-700 italic">Example: "A majestic dragon with emerald green scales and golden horns"</p>
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <h3 class="text-lg font-semibold text-purple-600 mb-2">2. Add Descriptive Details</h3>
-                    <p class="text-gray-700 mb-2">Enhance your prompt with:</p>
-                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
-                        <li>Colors, textures, materials</li>
-                        <li>Lighting conditions (sunset, studio lighting, etc.)</li>
-                        <li>Atmosphere or mood</li>
-                        <li>Style references (photorealistic, watercolor, cyberpunk, etc.)</li>
-                    </ul>
-                    <div class="bg-gray-50 p-3 rounded-lg mt-2 border-l-4 border-purple-500">
-                        <p class="text-sm text-gray-700 italic">Example: "standing on a cliff at sunset, glowing embers floating in the air, cinematic lighting, highly detailed"</p>
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <h3 class="text-lg font-semibold text-purple-600 mb-2">3. Specify Composition & Quality</h3>
-                    <p class="text-gray-700 mb-2">Guide the framing and technical aspects:</p>
-                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
-                        <li>Perspective (close-up, aerial view, etc.)</li>
-                        <li>Resolution (4k, 8k, etc.)</li>
-                        <li>Camera settings (depth of field, bokeh, etc.)</li>
-                        <li>Art medium (oil painting, digital art, photograph, etc.)</li>
-                    </ul>
-                    <div class="bg-gray-50 p-3 rounded-lg mt-2 border-l-4 border-purple-500">
-                        <p class="text-sm text-gray-700 italic">Example: "wide angle shot, shallow depth of field, 8k resolution, digital painting"</p>
-                    </div>
-                </div>
-                
-                <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
-                    <h3 class="text-lg font-semibold text-purple-700 mb-2">Final Example Prompt</h3>
-                    <p class="text-gray-800 font-medium">"A majestic dragon with emerald green scales and golden horns standing on a cliff at sunset, glowing embers floating in the air, cinematic lighting, highly detailed, wide angle shot, shallow depth of field, 8k resolution, digital painting"</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Prompt Refiner Tab -->
-        <div class="tab-content" id="refiner">
-            <div class="bg-white rounded-lg shadow p-6">
-                <h2 class="text-2xl font-bold text-gray-800 mb-4">Prompt Refiner</h2>
-                <p class="text-gray-600 mb-6">Enter your basic prompt idea and we'll help you enhance it for better Sora results.</p>
-                
-                <div class="mb-4">
-                    <label for="basic-prompt" class="block text-gray-700 font-medium mb-2">Your Basic Prompt</label>
-                    <textarea id="basic-prompt" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 prompt-refiner" placeholder="e.g. A beautiful landscape"></textarea>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2">Style</label>
-                        <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                            <option>Photorealistic</option>
-                            <option>Digital Art</option>
-                            <option>Watercolor</option>
-                            <option>Oil Painting</option>
-                            <option>Cyberpunk</option>
-                            <option>Anime</option>
-                            <option>Pixel Art</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-gray-700 font-medium mb-2">Lighting</label>
-                        <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                            <option>Natural Light</option>
-                            <option>Studio Lighting</option>
-                            <option>Sunset</option>
-                            <option>Moonlight</option>
-                            <option>Neon Lights</option>
-                            <option>Candlelight</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <label class="block text-gray-700 font-medium mb-2">Additional Details (Check all that apply)</label>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                        <label class="flex items-center">
-                            <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
-                            <span class="ml-2 text-gray-700">Highly Detailed</span>
-                        </label>
-                        <label class="flex items-center">
-                            <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
-                            <span class="ml-2 text-gray-700">8K Resolution</span>
-                        </label>
-                        <label class="flex items-center">
-                            <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
-                            <span class="ml-2 text-gray-700">Cinematic</span>
-                        </label>
-                        <label class="flex items-center">
-                            <input type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
-                            <span class="ml-2 text-gray-700">Depth of Field</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <button id="refine-btn" class="w-full bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition mb-6">
-                    <i class="fas fa-magic mr-2"></i> Refine My Prompt
-                </button>
-                
-                <div id="refined-prompt-container" class="hidden">
-                    <label class="block text-gray-700 font-medium mb-2">Refined Prompt</label>
-                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-4">
-                        <p id="refined-prompt" class="text-gray-800"></p>
-                    </div>
-                    <div class="flex justify-between">
-                        <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
-                            <i class="fas fa-copy mr-2"></i> Copy
+                <div class="hidden md:block">
+                    <div class="ml-4 flex items-center md:ml-6">
+                        <button class="bg-gray-800 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                            <span class="sr-only">Search</span>
+                            <i class="fas fa-search h-6 w-6"></i>
                         </button>
-                        <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
-                            <i class="fas fa-bolt mr-2"></i> Generate Image
+                        <button class="ml-3 bg-gray-800 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                            <span class="sr-only">Account</span>
+                            <i class="fas fa-user h-6 w-6"></i>
                         </button>
                     </div>
                 </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars h-6 w-6"></i>
+                    </button>
+                </div>
             </div>
         </div>
-    </main>
-
-    <!-- Bottom Navigation (Mobile) -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t">
-        <div class="flex justify-around items-center py-3">
-            <button class="tab-btn text-purple-600 flex flex-col items-center" data-tab="feed">
-                <i class="fas fa-home text-xl"></i>
-                <span class="text-xs mt-1">Home</span>
-            </button>
-            <button class="tab-btn text-gray-500 flex flex-col items-center" data-tab="trending">
-                <i class="fas fa-fire text-xl"></i>
-                <span class="text-xs mt-1">Trending</span>
-            </button>
-            <button class="bg-purple-600 text-white p-3 rounded-full -mt-8 shadow-lg">
-                <i class="fas fa-plus text-xl"></i>
-            </button>
-            <button class="tab-btn text-gray-500 flex flex-col items-center" data-tab="prompt-guide">
-                <i class="fas fa-lightbulb text-xl"></i>
-                <span class="text-xs mt-1">Guide</span>
-            </button>
-            <button class="tab-btn text-gray-500 flex flex-col items-center" data-tab="refiner">
-                <i class="fas fa-magic text-xl"></i>
-                <span class="text-xs mt-1">Refiner</span>
-            </button>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#music" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Music</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+            <div class="pt-4 pb-3 border-t border-gray-700">
+                <div class="flex items-center px-5">
+                    <button class="ml-auto bg-gray-800 flex-shrink-0 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Search</span>
+                        <i class="fas fa-search h-6 w-6"></i>
+                    </button>
+                    <button class="ml-3 bg-gray-800 flex-shrink-0 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Account</span>
+                        <i class="fas fa-user h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
         </div>
     </nav>
-
+    
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-black/80 z-0"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511671782772-c97d3e27ca9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-30 z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                <div class="mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 logo-font">
+                        <span class="gradient-text">Experimental</span><br>
+                        <span class="text-white">Soundscapes</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-lg">
+                        Dive into the sonic universe of Mr.FLEN. Pushing boundaries with every beat, blending genres to create something truly unique.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
+                            Latest Release
+                        </button>
+                        <button class="border border-purple-500 hover:bg-purple-900/30 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-play mr-2"></i> Play All
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl album-art">
+                        <img src="https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2013&q=80" alt="Mr.FLEN Album Art" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                            <div>
+                                <h3 class="text-white text-2xl font-bold">Quantum Echoes</h3>
+                                <p class="text-gray-300">Latest Album • 2023</p>
+                                <div class="mt-4 flex items-center">
+                                    <button class="pulse bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center mr-4">
+                                        <i class="fas fa-play text-lg"></i>
+                                    </button>
+                                    <div class="audio-wave">
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Featured Tracks -->
+    <section id="music" class="py-12 bg-black/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 logo-font">
+                    <span class="gradient-text">Latest</span> <span class="text-white">Releases</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl">
+                    Explore the most recent sonic experiments from Mr.FLEN's studio. Each track is a journey into uncharted audio territories.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Track 1 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Neon Dreams</h3>
+                        <p class="text-gray-400 text-sm mb-3">Single • 2023</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>2:45</span>
+                            <span>128,402 plays</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Track 2 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Digital Mirage</h3>
+                        <p class="text-gray-400 text-sm mb-3">Quantum Echoes • 2023</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>3:22</span>
+                            <span>98,756 plays</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Track 3 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Static Reverie</h3>
+                        <p class="text-gray-400 text-sm mb-3">Quantum Echoes • 2023</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>4:15</span>
+                            <span>87,321 plays</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Track 4 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1511671782772-c97d3e27ca9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Fractal Memories</h3>
+                        <p class="text-gray-400 text-sm mb-3">Single • 2022</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>3:48</span>
+                            <span>156,902 plays</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Track 5 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Midnight Circuit</h3>
+                        <p class="text-gray-400 text-sm mb-3">Single • 2022</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>2:56</span>
+                            <span>143,567 plays</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Track 6 -->
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
+                    <div class="relative aspect-square">
+                        <img src="https://images.unsplash.com/photo-1619983081563-430f63602796?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
+                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-white font-bold text-lg mb-1">Holographic Love</h3>
+                        <p class="text-gray-400 text-sm mb-3">Single • 2021</p>
+                        <div class="waveform rounded-md mb-2"></div>
+                        <div class="flex justify-between text-xs text-gray-500">
+                            <span>3:12</span>
+                            <span>201,845 plays</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="border border-purple-500 hover:bg-purple-900/30 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 inline-flex items-center">
+                    <span>View All Tracks</span>
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gradient-to-b from-black/50 to-gray-900/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <div class="relative aspect-square max-w-lg mx-auto rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1549213783-8284d0336c4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Mr.FLEN" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 logo-font">
+                        <span class="gradient-text">About</span> <span class="text-white">Mr.FLEN</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6">
+                        Mr.FLEN is an experimental electronic music producer pushing the boundaries of sound design and composition. With a background in both classical music and digital audio engineering, FLEN creates immersive sonic experiences that defy genre conventions.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        Drawing inspiration from quantum physics, cyberpunk aesthetics, and human emotion, each track is a carefully crafted journey through uncharted audio landscapes. The result is music that feels both futuristic and deeply human.
+                    </p>
+                    <p class="text-gray-300 mb-8">
+                        Since 2018, Mr.FLEN has released over 50 tracks and collaborated with visual artists, game developers, and filmmakers to create multimedia experiences that blend sound and vision in innovative ways.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4">Follow Mr.FLEN</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gray-800 hover:bg-blue-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 hover:bg-red-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 hover:bg-green-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-spotify"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 hover:bg-orange-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-soundcloud"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+                        <p class="text-gray-300 mb-4">Get exclusive updates, unreleased tracks, and behind-the-scenes content.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-full max-w-xs">
+                            <button class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-6 rounded-r-lg transition-all duration-300">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-black/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 logo-font">
+                    <span class="gradient-text">Get In</span> <span class="text-white">Touch</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    For bookings, collaborations, or just to say hello, reach out through any of these channels.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
+                    <div class="bg-purple-600/20 text-purple-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Email</h3>
+                    <p class="text-gray-400 mb-4">For all inquiries</p>
+                    <a href="mailto:contact@mrflen.com" class="text-purple-400 hover:text-purple-300">contact@mrflen.com</a>
+                </div>
+                
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
+                    <div class="bg-blue-600/20 text-blue-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Twitter</h3>
+                    <p class="text-gray-400 mb-4">Daily updates</p>
+                    <a href="#" class="text-blue-400 hover:text-blue-300">@mrflenmusic</a>
+                </div>
+                
+                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
+                    <div class="bg-pink-600/20 text-pink-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-lg mb-2">Instagram</h3>
+                    <p class="text-gray-400 mb-4">Visual stories</p>
+                    <a href="#" class="text-pink-400 hover:text-pink-300">@mrflen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="h-8 w-8 rounded-full gradient-bg flex items-center justify-center">
+                            <span class="logo-font text-white text-xs">MF</span>
+                        </div>
+                        <span class="logo-font text-white ml-2 text-xl">Mr.<span class="gradient-text">FLEN</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Pushing sonic boundaries since 2018. Experimental electronic music for the digital age.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Explore</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="#music" class="text-gray-400 hover:text-white transition-colors duration-300">Music</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300">About</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Cookies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Licensing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">Subscribe</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Get the latest releases and news straight to your inbox.
+                    </p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-full">
+                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-r-lg transition-all duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800/50 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2023 Mr.FLEN. All rights reserved.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
+                        <i class="fab fa-spotify"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Mini Player (fixed at bottom) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800/50 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3">
+                <div class="flex items-center space-x-4 w-1/4">
+                    <div class="h-12 w-12 rounded-md overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Now Playing" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-medium text-sm">Digital Mirage</h4>
+                        <p class="text-gray-400 text-xs">Mr.FLEN</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-center space-x-6 w-2/4">
+                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="bg-purple-600 hover:bg-purple-700 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="flex items-center justify-end space-x-4 w-1/4">
+                    <div class="audio-wave hidden sm:flex">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="flex items-center">
+                        <button class="text-gray-400 hover:text-white mr-2">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <div class="volume-bar">
+                            <div class="volume-fill"></div>
+                        </div>
+                    </div>
+                    <div class="text-gray-400 text-xs hidden sm:block">
+                        2:14 / 3:22
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel Modal (hidden by default) -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-gray-900 rounded-xl shadow-2xl w-full max-w-4xl border border-gray-800 overflow-hidden">
+                <div class="flex justify-between items-center border-b border-gray-800 p-6">
+                    <h3 class="text-2xl font-bold text-white">Admin Panel</h3>
+                    <button id="close-admin-modal" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
+                            <h4 class="text-lg font-semibold text-white mb-4">Upload Track</h4>
+                            <div class="border-2 border-dashed border-gray-700 rounded-lg p-8 text-center hover:border-purple-500 transition-colors duration-300 cursor-pointer">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-500 mb-3"></i>
+                                <p class="text-gray-400 mb-2">Drag & drop audio files here</p>
+                                <p class="text-gray-500 text-sm">MP3 or WAV, max 50MB</p>
+                                <input type="file" class="hidden" accept=".mp3,.wav">
+                            </div>
+                            <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-lg w-full mt-4 transition-all duration-300">
+                                Upload Selected Files
+                            </button>
+                        </div>
+                        
+                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
+                            <h4 class="text-lg font-semibold text-white mb-4">Track Metadata</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-gray-400 text-sm block mb-1">Track Title</label>
+                                    <input type="text" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                </div>
+                                <div>
+                                    <label class="text-gray-400 text-sm block mb-1">Album/EP</label>
+                                    <input type="text" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                </div>
+                                <div>
+                                    <label class="text-gray-400 text-sm block mb-1">Release Date</label>
+                                    <input type="date" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
+                            <h4 class="text-lg font-semibold text-white mb-4">Cover Art</h4>
+                            <div class="border-2 border-dashed border-gray-700 rounded-lg aspect-square flex items-center justify-center hover:border-purple-500 transition-colors duration-300 cursor-pointer mb-4">
+                                <div class="text-center">
+                                    <i class="fas fa-image text-3xl text-gray-500 mb-2"></i>
+                                    <p class="text-gray-400 text-sm">Upload cover image</p>
+                                </div>
+                                <input type="file" class="hidden" accept="image/*">
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="allow-download" class="mr-2">
+                                <label for="allow-download" class="text-gray-400 text-sm">Allow download</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700 mb-6">
+                        <h4 class="text-lg font-semibold text-white mb-4">Track Description</h4>
+                        <textarea class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full h-32 focus:outline-none focus:ring-2 focus:ring-purple-600" placeholder="Add lyrics, production notes, credits..."></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button class="border border-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-6 rounded-lg transition-all duration-300">
+                            Cancel
+                        </button>
+                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-6 rounded-lg transition-all duration-300">
+                            Save & Publish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Login Button (fixed) -->
+    <button id="admin-login-btn" class="fixed bottom-20 right-6 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center shadow-lg z-40 transition-all duration-300">
+        <i class="fas fa-lock"></i>
+    </button>
+    
     <script>
-        // Tab switching functionality
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Remove active class from all buttons and tabs
-                document.querySelectorAll('.tab-btn').forEach(b => {
-                    b.classList.remove('active', 'text-purple-600');
-                    b.classList.add('text-gray-500');
-                });
-                
-                // Add active class to clicked button
-                this.classList.add('active', 'text-purple-600');
-                this.classList.remove('text-gray-500');
-                
-                // Hide all tab contents
-                document.querySelectorAll('.tab-content').forEach(tab => {
-                    tab.classList.remove('active');
-                });
-                
-                // Show selected tab content
-                const tabId = this.getAttribute('data-tab');
-                document.getElementById(tabId).classList.add('active');
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Admin panel toggle
+        document.getElementById('admin-login-btn').addEventListener('click', function() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        });
+        
+        document.getElementById('close-admin-modal').addEventListener('click', function() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        });
+        
+        // Simulate waveform animation on track hover
+        const trackCards = document.querySelectorAll('.album-art');
+        trackCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const waveform = this.querySelector('.waveform');
+                if (waveform) {
+                    waveform.style.animationPlayState = 'running';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const waveform = this.querySelector('.waveform');
+                if (waveform) {
+                    waveform.style.animationPlayState = 'paused';
+                }
             });
         });
-
-        // Rating filter functionality
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Update active button
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-purple-600', 'text-white');
-                    b.classList.add('bg-gray-200', 'text-gray-700');
-                });
-                this.classList.add('bg-purple-600', 'text-white');
-                this.classList.remove('bg-gray-200', 'text-gray-700');
-                
-                // Filter posts
-                const rating = this.getAttribute('data-rating');
-                const posts = document.querySelectorAll('.trending-posts > div');
-                
-                posts.forEach(post => {
-                    if (rating === 'all') {
-                        post.style.display = 'block';
-                    } else {
-                        const postRating = parseFloat(post.getAttribute('data-rating'));
-                        if (postRating >= parseFloat(rating)) {
-                            post.style.display = 'block';
-                        } else {
-                            post.style.display = 'none';
-                        }
-                    }
-                });
+        
+        // Simulate audio wave animation in mini player
+        setInterval(() => {
+            const audioWaves = document.querySelectorAll('.audio-wave div');
+            audioWaves.forEach(wave => {
+                const randomHeight = Math.random() * 0.4 + 0.8;
+                wave.style.transform = `scaleY(${randomHeight})`;
             });
-        });
-
-        // Prompt refiner functionality
-        document.getElementById('refine-btn').addEventListener('click', function() {
-            const basicPrompt = document.getElementById('basic-prompt').value.trim();
-            if (!basicPrompt) {
-                alert('Please enter a basic prompt first');
-                return;
+        }, 300);
+        
+        // Simulate progress bar movement
+        setInterval(() => {
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                const currentWidth = parseFloat(progressFill.style.width || '0');
+                const newWidth = (currentWidth + 0.2) % 100;
+                progressFill.style.width = `${newWidth}%`;
             }
-            
-            // Simulate refining the prompt (in a real app, this would be more sophisticated)
-            const style = document.querySelector('select:nth-of-type(1)').value;
-            const lighting = document.querySelector('select:nth-of-type(2)').value;
-            
-            let refinedPrompt = basicPrompt;
-            refinedPrompt += `, ${style.toLowerCase()} style`;
-            refinedPrompt += `, ${lighting.toLowerCase()} lighting`;
-            
-            // Add checked details
-            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
-            checkboxes.forEach(cb => {
-                refinedPrompt += `, ${cb.nextElementSibling.textContent.toLowerCase()}`;
-            });
-            
-            // Show the refined prompt
-            document.getElementById('refined-prompt').textContent = refinedPrompt;
-            document.getElementById('refined-prompt-container').classList.remove('hidden');
-        });
+        }, 1000);
     </script>
 <p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
 </html>
