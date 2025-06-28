@@ -1,274 +1,1247 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr.FLEN | Experimental Music</title>
+    <title>Fighting Fit | Boxing-First Fitness</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6d28d9;
-            --secondary: #3b82f6;
-            --accent: #a855f7;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#E63946',
+                        secondary: '#F1C40F',
+                        dark: '#1A1A1A',
+                        darker: '#121212',
+                    },
+                    fontFamily: {
+                        impact: ['Impact', 'sans-serif'],
+                        anton: ['Anton', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                }
+            }
         }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@300;400;500;700&display=swap');
         
         body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: #0a0a0a;
-            color: #f5f5f5;
-            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            background-color: #1A1A1A;
+            color: white;
+            scroll-behavior: smooth;
         }
         
-        .logo-font {
-            font-family: 'Orbitron', sans-serif;
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.4;
         }
         
-        .gradient-text {
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        .impact-text {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
         
-        .gradient-bg {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-        }
-        
-        .waveform {
-            height: 60px;
-            background: linear-gradient(90deg, #333 0%, #555 50%, #333 100%);
-            background-size: 200% 100%;
-            animation: waveformAnimation 2s linear infinite;
-        }
-        
-        @keyframes waveformAnimation {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(109, 40, 217, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0); }
-        }
-        
-        .album-art {
+        .testimonial-card {
+            background: linear-gradient(145deg, #1E1E1E, #121212);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease;
         }
         
-        .album-art:hover {
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .plan-card {
+            background: linear-gradient(145deg, #1E1E1E, #121212);
+            border-left: 4px solid #E63946;
+            transition: all 0.3s ease;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-left: 4px solid #F1C40F;
+        }
+        
+        .class-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #1E1E1E, #121212);
+        }
+        
+        .class-card:hover {
             transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.2);
+        }
+        
+        .nutrition-card {
+            background: linear-gradient(145deg, #1E1E1E, #121212);
+            border-top: 3px solid #F1C40F;
         }
         
         .progress-bar {
-            height: 4px;
+            height: 6px;
             background-color: #333;
-            border-radius: 2px;
+            border-radius: 3px;
         }
         
         .progress-fill {
             height: 100%;
-            border-radius: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            width: 30%;
+            background-color: #E63946;
+            border-radius: 3px;
+            transition: width 0.5s ease;
         }
         
-        .volume-bar {
-            height: 4px;
-            background-color: #333;
-            border-radius: 2px;
-            width: 80px;
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
         }
         
-        .volume-fill {
+        .before-image, .after-image {
+            position: absolute;
+            width: 100%;
             height: 100%;
-            border-radius: 2px;
-            background: linear-gradient(90deg, var(--secondary), var(--accent));
-            width: 70%;
+            object-fit: cover;
         }
         
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .slider-handle {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background-color: #E63946;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            z-index: 10;
         }
         
-        ::-webkit-scrollbar-track {
-            background: #1a1a1a;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent);
-        }
-        
-        /* Audio player animation */
-        .audio-wave {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .slider-handle::after {
+            content: '';
+            position: absolute;
             width: 30px;
+            height: 30px;
+            background-color: #E63946;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
             height: 20px;
+            background-color: #E63946;
+            border-radius: 50%;
+            left: 0;
+            top: 0;
         }
         
-        .audio-wave div {
-            width: 3px;
-            border-radius: 2px;
-            background: linear-gradient(to top, var(--primary), var(--accent));
-            animation: audioWave 1.8s infinite ease-in-out;
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background-color: #333;
+            left: 9px;
+            top: 20px;
         }
         
-        .audio-wave div:nth-child(1) {
-            height: 8px;
-            animation-delay: 0.1s;
+        .timeline-item:last-child::after {
+            display: none;
         }
         
-        .audio-wave div:nth-child(2) {
-            height: 12px;
-            animation-delay: 0.3s;
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
         }
         
-        .audio-wave div:nth-child(3) {
-            height: 16px;
-            animation-delay: 0.6s;
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
         }
         
-        .audio-wave div:nth-child(4) {
-            height: 12px;
-            animation-delay: 0.3s;
-        }
-        
-        .audio-wave div:nth-child(5) {
-            height: 8px;
-            animation-delay: 0.1s;
-        }
-        
-        @keyframes audioWave {
-            0%, 100% {
-                transform: scaleY(0.8);
+        @media (max-width: 768px) {
+            .hero-content {
+                padding-top: 100px;
             }
-            50% {
-                transform: scaleY(1.2);
+            
+            .before-after-container {
+                height: 300px;
             }
         }
     </style>
 </head>
-<body class="dark:bg-gray-900">
+<body class="bg-dark text-white">
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/yournumber" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <!-- Navigation -->
-    <nav class="bg-black bg-opacity-80 backdrop-blur-md fixed w-full z-50 border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 flex items-center">
-                        <div class="h-8 w-8 rounded-full gradient-bg flex items-center justify-center">
-                            <span class="logo-font text-white text-xs">MF</span>
-                        </div>
-                        <span class="logo-font text-white ml-2 text-xl">Mr.<span class="gradient-text">FLEN</span></span>
-                    </div>
-                    <div class="hidden md:block">
-                        <div class="ml-10 flex items-baseline space-x-4">
-                            <a href="#" class="text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                            <a href="#music" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Music</a>
-                            <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
-                            <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
-                        </div>
-                    </div>
+    <nav class="bg-darker py-4 px-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-fist-raised text-2xl text-white"></i>
                 </div>
-                <div class="hidden md:block">
-                    <div class="ml-4 flex items-center md:ml-6">
-                        <button class="bg-gray-800 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                            <span class="sr-only">Search</span>
-                            <i class="fas fa-search h-6 w-6"></i>
-                        </button>
-                        <button class="ml-3 bg-gray-800 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                            <span class="sr-only">Account</span>
-                            <i class="fas fa-user h-6 w-6"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="-mr-2 flex md:hidden">
-                    <button type="button" id="mobile-menu-button" class="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white" aria-controls="mobile-menu" aria-expanded="false">
-                        <span class="sr-only">Open main menu</span>
-                        <i class="fas fa-bars h-6 w-6"></i>
-                    </button>
-                </div>
+                <a href="#" class="impact-text text-2xl text-white">FIGHTING <span class="text-primary">FIT</span></a>
             </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-primary transition">Home</a>
+                <a href="#about" class="text-white hover:text-primary transition">About</a>
+                <a href="#plan" class="text-white hover:text-primary transition">Build Your Plan</a>
+                <a href="#classes" class="text-white hover:text-primary transition">Classes</a>
+                <a href="#results" class="text-white hover:text-primary transition">Results</a>
+                <a href="#nutrition" class="text-white hover:text-primary transition">Nutrition</a>
+                <a href="#contact" class="text-white hover:text-primary transition">Contact</a>
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
         </div>
         
-        <!-- Mobile menu -->
-        <div class="md:hidden hidden" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#" class="text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
-                <a href="#music" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Music</a>
-                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
-                <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
-            </div>
-            <div class="pt-4 pb-3 border-t border-gray-700">
-                <div class="flex items-center px-5">
-                    <button class="ml-auto bg-gray-800 flex-shrink-0 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                        <span class="sr-only">Search</span>
-                        <i class="fas fa-search h-6 w-6"></i>
-                    </button>
-                    <button class="ml-3 bg-gray-800 flex-shrink-0 p-1 rounded-full text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
-                        <span class="sr-only">Account</span>
-                        <i class="fas fa-user h-6 w-6"></i>
-                    </button>
-                </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darker py-4 px-6">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-primary transition">Home</a>
+                <a href="#about" class="text-white hover:text-primary transition">About</a>
+                <a href="#plan" class="text-white hover:text-primary transition">Build Your Plan</a>
+                <a href="#classes" class="text-white hover:text-primary transition">Classes</a>
+                <a href="#results" class="text-white hover:text-primary transition">Results</a>
+                <a href="#nutrition" class="text-white hover:text-primary transition">Nutrition</a>
+                <a href="#contact" class="text-white hover:text-primary transition">Contact</a>
             </div>
         </div>
     </nav>
-    
+
     <!-- Hero Section -->
-    <section class="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-black/80 z-0"></div>
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1511671782772-c97d3e27ca9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-30 z-0"></div>
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-boxer-training-with-punching-bag-1232-large.mp4" type="video/mp4">
+        </video>
         
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
-                <div class="mb-12 md:mb-0">
-                    <h1 class="text-4xl md:text-6xl font-bold mb-6 logo-font">
-                        <span class="gradient-text">Experimental</span><br>
-                        <span class="text-white">Soundscapes</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-lg">
-                        Dive into the sonic universe of Mr.FLEN. Pushing boundaries with every beat, blending genres to create something truly unique.
+        <div class="hero-content container mx-auto px-6 text-center z-10">
+            <h1 class="impact-text text-4xl md:text-6xl lg:text-7xl mb-6">
+                <span class="text-white">YOU VS</span> <span class="text-primary">YOU</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Boxing-first fitness with personalized training plans from Tony. No egos, just results.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#plan" class="bg-primary hover:bg-red-600 text-white px-8 py-3 rounded-full font-bold transition duration-300 transform hover:scale-105">
+                    BUILD YOUR PLAN
+                </a>
+                <a href="#classes" class="bg-transparent border-2 border-secondary hover:bg-yellow-500 hover:bg-opacity-20 text-white px-8 py-3 rounded-full font-bold transition duration-300 transform hover:scale-105">
+                    VIEW CLASSES
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-white animate-bounce">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- What Makes Us Different Section -->
+    <section class="py-16 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-16">
+                WHAT MAKES <span class="text-primary">FIGHTING FIT</span> DIFFERENT
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-dark p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-fist-raised text-2xl text-white"></i>
+                    </div>
+                    <h3 class="impact-text text-xl mb-4">OLD-SCHOOL TRAINING</h3>
+                    <p class="text-gray-300">
+                        No fancy machines, just proven boxing techniques that build real strength, endurance, and skill.
                     </p>
-                    <div class="flex flex-wrap gap-4">
-                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
-                            Latest Release
-                        </button>
-                        <button class="border border-purple-500 hover:bg-purple-900/30 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105">
-                            <i class="fas fa-play mr-2"></i> Play All
+                </div>
+                
+                <div class="bg-dark p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-trophy text-2xl text-white"></i>
+                    </div>
+                    <h3 class="impact-text text-xl mb-4">REAL RESULTS, NO EGO</h3>
+                    <p class="text-gray-300">
+                        Our members see measurable progress with personalized attention, not cookie-cutter workouts.
+                    </p>
+                </div>
+                
+                <div class="bg-dark p-8 rounded-lg shadow-lg">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-2xl text-white"></i>
+                    </div>
+                    <h3 class="impact-text text-xl mb-4">FAMILY FEEL GYM</h3>
+                    <p class="text-gray-300">
+                        From beginners to fighters, everyone gets support. You're not just a member, you're part of the team.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Tony Section -->
+    <section id="about" class="py-16 bg-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative overflow-hidden rounded-lg shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Tony coaching" class="w-full h-auto">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                            <h3 class="impact-text text-white text-xl">TONY'S 10 RULES</h3>
+                            <p class="text-white text-sm">Discipline • Consistency • Heart • Recovery • Nutrition</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <h2 class="impact-text text-3xl md:text-4xl mb-6">
+                        MEET <span class="text-primary">TONY</span>
+                    </h2>
+                    <p class="text-gray-300 mb-6">
+                        With over 15 years of professional boxing experience and 10 years coaching, Tony brings an old-school approach to modern fitness. His philosophy is simple: train hard, train smart, and the results will come.
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        "I don't believe in shortcuts. What I do believe in is putting in the work, showing up even when you don't want to, and pushing past what you think are your limits. That's where real change happens."
+                    </p>
+                    
+                    <div class="bg-darker p-6 rounded-lg mb-8">
+                        <h4 class="impact-text text-lg mb-4 text-primary">PROVEN TRACK RECORD</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="impact-text text-3xl text-secondary">500+</p>
+                                <p class="text-gray-300 text-sm">MEMBERS TRANSFORMED</p>
+                            </div>
+                            <div>
+                                <p class="impact-text text-3xl text-secondary">12</p>
+                                <p class="text-gray-300 text-sm">PRO FIGHTERS TRAINED</p>
+                            </div>
+                            <div>
+                                <p class="impact-text text-3xl text-secondary">100%</p>
+                                <p class="text-gray-300 text-sm">COMMITMENT</p>
+                            </div>
+                            <div>
+                                <p class="impact-text text-3xl text-secondary">24/7</p>
+                                <p class="text-gray-300 text-sm">SUPPORT</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#plan" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold inline-block transition">
+                        GET YOUR PLAN
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-16">
+                REAL <span class="text-primary">RESULTS</span>, REAL STORIES
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="impact-text">SARAH K.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "After having my second baby, I needed to get back in shape. Tony's boxing program helped me lose 25kg in 6 months. More importantly, I gained confidence I never had before."
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-400">Member since 2021</span>
+                        <span class="text-xs bg-primary px-2 py-1 rounded">Fat Loss</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mike" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="impact-text">MIKE T.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "At 45, I thought my best years were behind me. Tony's fight prep program got me in the best shape of my life. I even had my first amateur fight last year!"
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-400">Member since 2019</span>
+                        <span class="text-xs bg-primary px-2 py-1 rounded">Fight Prep</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lisa" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="impact-text">LISA P.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "The nutrition plan changed everything for me. As a vegetarian, I struggled to get enough protein. Tony's customized meal plan made all the difference in my performance."
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-400">Member since 2022</span>
+                        <span class="text-xs bg-primary px-2 py-1 rounded">Nutrition</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#results" class="text-primary hover:text-secondary transition flex items-center justify-center">
+                    SEE MORE TRANSFORMATIONS <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Builder Section -->
+    <section id="plan" class="py-16 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-4">
+                BUILD YOUR <span class="text-primary">PERSONALIZED PLAN</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                Answer a few questions and get a custom training and nutrition plan based on your goals, schedule, and diet.
+            </p>
+            
+            <div class="bg-darker rounded-lg shadow-xl overflow-hidden max-w-4xl mx-auto">
+                <!-- Progress Bar -->
+                <div class="px-6 pt-6">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
+                    </div>
+                    <p id="step-indicator" class="text-right text-sm text-gray-400 mt-1">Step 1 of 4</p>
+                </div>
+                
+                <!-- Form Steps -->
+                <div class="p-6 md:p-8">
+                    <!-- Step 1 -->
+                    <div id="step-1" class="step">
+                        <h3 class="impact-text text-xl mb-6">TELL US ABOUT YOURSELF</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Gender</label>
+                                <div class="flex space-x-4">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="male" class="form-radio text-primary" checked>
+                                        <span class="ml-2">Male</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" name="gender" value="female" class="form-radio text-primary">
+                                        <span class="ml-2">Female</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Age</label>
+                                <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="16" max="80" value="30">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Height (cm)</label>
+                                <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="140" max="220" value="175">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Weight (kg)</label>
+                                <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="40" max="150" value="75">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Current Fitness Level</label>
+                            <div class="grid grid-cols-5 gap-2">
+                                <button class="fitness-level bg-primary text-white py-2 rounded">1 - Beginner</button>
+                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">2</button>
+                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">3 - Intermediate</button>
+                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">4</button>
+                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">5 - Advanced</button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button disabled class="bg-gray-600 text-gray-300 px-6 py-2 rounded-full font-bold cursor-not-allowed">
+                                BACK
+                            </button>
+                            <button onclick="nextStep(2)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
+                                NEXT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div id="step-2" class="step hidden">
+                        <h3 class="impact-text text-xl mb-6">YOUR LIFESTYLE & GOALS</h3>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Diet Type</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <button class="diet-type bg-primary text-white py-3 px-4 rounded-lg">
+                                    <i class="fas fa-leaf mr-2"></i> Vegan
+                                </button>
+                                <button class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    <i class="fas fa-carrot mr-2"></i> Vegetarian
+                                </button>
+                                <button class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    <i class="fas fa-utensils mr-2"></i> Standard
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Time Available Per Week</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <button class="time-available bg-primary text-white py-3 px-4 rounded-lg">
+                                    3-4 hours
+                                </button>
+                                <button class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    5-6 hours
+                                </button>
+                                <button class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    7+ hours
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Primary Goal</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="goal bg-primary text-white py-3 px-4 rounded-lg">
+                                    Fat Loss
+                                </button>
+                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Conditioning
+                                </button>
+                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Toning
+                                </button>
+                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Boxing Skills
+                                </button>
+                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Fight Prep
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button onclick="prevStep(1)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
+                                BACK
+                            </button>
+                            <button onclick="nextStep(3)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
+                                NEXT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div id="step-3" class="step hidden">
+                        <h3 class="impact-text text-xl mb-6">TIMEFRAME & COMMITMENT</h3>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Target Timeframe</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <button class="timeframe bg-primary text-white py-3 px-4 rounded-lg">
+                                    4 weeks
+                                </button>
+                                <button class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    6 weeks
+                                </button>
+                                <button class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    12 weeks
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">How serious are you?</label>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="radio" name="commitment" id="casual" class="form-radio text-primary" checked>
+                                    <label for="casual" class="ml-2 text-gray-300">Casual - I want to try boxing fitness</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" name="commitment" id="committed" class="form-radio text-primary">
+                                    <label for="committed" class="ml-2 text-gray-300">Committed - I'm ready to work hard</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="radio" name="commitment" id="allin" class="form-radio text-primary">
+                                    <label for="allin" class="ml-2 text-gray-300">All In - I want to transform my body</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Any injuries or limitations?</label>
+                            <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" rows="3" placeholder="E.g. Bad knee, shoulder pain, etc."></textarea>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button onclick="prevStep(2)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
+                                BACK
+                            </button>
+                            <button onclick="nextStep(4)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
+                                NEXT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div id="step-4" class="step hidden">
+                        <h3 class="impact-text text-xl mb-6">REVIEW YOUR PLAN</h3>
+                        
+                        <div class="bg-dark rounded-lg p-6 mb-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="impact-text text-lg text-primary mb-4">YOUR DETAILS</h4>
+                                    <p class="text-gray-300"><span class="font-bold">Gender:</span> Male</p>
+                                    <p class="text-gray-300"><span class="font-bold">Age:</span> 30</p>
+                                    <p class="text-gray-300"><span class="font-bold">Height:</span> 175cm</p>
+                                    <p class="text-gray-300"><span class="font-bold">Weight:</span> 75kg</p>
+                                    <p class="text-gray-300"><span class="font-bold">Fitness Level:</span> Beginner</p>
+                                </div>
+                                <div>
+                                    <h4 class="impact-text text-lg text-primary mb-4">YOUR GOALS</h4>
+                                    <p class="text-gray-300"><span class="font-bold">Diet:</span> Vegan</p>
+                                    <p class="text-gray-300"><span class="font-bold">Time Available:</span> 3-4 hours/week</p>
+                                    <p class="text-gray-300"><span class="font-bold">Primary Goal:</span> Fat Loss</p>
+                                    <p class="text-gray-300"><span class="font-bold">Timeframe:</span> 4 weeks</p>
+                                    <p class="text-gray-300"><span class="font-bold">Commitment:</span> Casual</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-gray-300 mb-4">Email Address</label>
+                            <input type="email" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" placeholder="Enter your email to receive your plan">
+                        </div>
+                        
+                        <div class="flex flex-col space-y-4">
+                            <button class="bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
+                                <i class="fas fa-download mr-2"></i> GET MY PLAN
+                            </button>
+                            <button class="bg-transparent border border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
+                                <i class="fas fa-calendar-alt mr-2"></i> BOOK INTRO SESSION
+                            </button>
+                            <button class="bg-transparent border border-secondary text-secondary hover:bg-secondary hover:text-dark px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
+                                <i class="fab fa-whatsapp mr-2"></i> JOIN WHATSAPP GROUP
+                            </button>
+                        </div>
+                        
+                        <div class="flex justify-center mt-6">
+                            <button onclick="prevStep(3)" class="text-gray-400 hover:text-white transition flex items-center">
+                                <i class="fas fa-arrow-left mr-2"></i> GO BACK
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Timetable Section -->
+    <section id="classes" class="py-16 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-4">
+                CLASS <span class="text-primary">TIMETABLE</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                From beginners to fighters, we have classes for every level. Book your spot today.
+            </p>
+            
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" class="class-filter bg-primary text-white px-4 py-2 text-sm font-medium rounded-l-lg">
+                        All Classes
+                    </button>
+                    <button type="button" class="class-filter bg-dark hover:bg-gray-700 px-4 py-2 text-sm font-medium">
+                        Boxing
+                    </button>
+                    <button type="button" class="class-filter bg-dark hover:bg-gray-700 px-4 py-2 text-sm font-medium">
+                        Bootcamp
+                    </button>
+                    <button type="button" class="class-filter bg-dark hover:bg-gray-700 px-4 py-2 text-sm font-medium rounded-r-lg">
+                        PT Sessions
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Class 1 -->
+                <div class="class-card rounded-lg overflow-hidden shadow-lg" data-type="boxing">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" 
+                             alt="Boxing Class" class="w-full h-full object-cover">
+                        <div class="absolute top-0 left-0 bg-primary text-white px-3 py-1 text-sm font-bold">
+                            BOXING
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="impact-text text-xl mb-2">BEGINNERS BOXING</h3>
+                        <p class="text-gray-300 text-sm mb-4">Learn the fundamentals of boxing in a supportive environment.</p>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>Mon, Wed, Fri</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>6:00 PM - 7:00 PM</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-6">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Tony</span>
+                        </div>
+                        
+                        <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition">
+                            BOOK NOW
                         </button>
                     </div>
                 </div>
-                <div class="relative">
-                    <div class="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl album-art">
-                        <img src="https://images.unsplash.com/photo-1496293455970-f8581aae0e3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2013&q=80" alt="Mr.FLEN Album Art" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
-                            <div>
-                                <h3 class="text-white text-2xl font-bold">Quantum Echoes</h3>
-                                <p class="text-gray-300">Latest Album • 2023</p>
-                                <div class="mt-4 flex items-center">
-                                    <button class="pulse bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center mr-4">
-                                        <i class="fas fa-play text-lg"></i>
-                                    </button>
-                                    <div class="audio-wave">
-                                        <div></div>
-                                        <div></div>
-                                        <div></div>
-                                        <div></div>
-                                        <div></div>
-                                    </div>
+                
+                <!-- Class 2 -->
+                <div class="class-card rounded-lg overflow-hidden shadow-lg" data-type="bootcamp">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Bootcamp Class" class="w-full h-full object-cover">
+                        <div class="absolute top-0 left-0 bg-secondary text-dark px-3 py-1 text-sm font-bold">
+                            BOOTCAMP
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="impact-text text-xl mb-2">HIGH INTENSITY BOOTCAMP</h3>
+                        <p class="text-gray-300 text-sm mb-4">Burn fat and build endurance with this challenging circuit class.</p>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>Tue, Thu, Sat</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>7:00 AM - 8:00 AM</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-6">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Tony</span>
+                        </div>
+                        
+                        <button class="w-full bg-secondary hover:bg-yellow-500 text-dark py-2 rounded font-bold transition">
+                            BOOK NOW
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Class 3 -->
+                <div class="class-card rounded-lg overflow-hidden shadow-lg" data-type="pt">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c955bdb0f6d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="PT Session" class="w-full h-full object-cover">
+                        <div class="absolute top-0 left-0 bg-primary text-white px-3 py-1 text-sm font-bold">
+                            PT SESSION
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="impact-text text-xl mb-2">1-ON-1 COACHING</h3>
+                        <p class="text-gray-300 text-sm mb-4">Personalized training tailored to your specific goals.</p>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>By Appointment</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>Flexible Hours</span>
+                        </div>
+                        
+                        <div class="flex items-center text-gray-400 text-sm mb-6">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Tony</span>
+                        </div>
+                        
+                        <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition">
+                            BOOK NOW
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-dark hover:bg-gray-800 text-white px-8 py-3 rounded-full font-bold transition border border-gray-700">
+                    VIEW FULL TIMETABLE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Gallery Section -->
+    <section id="results" class="py-16 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-4">
+                REAL <span class="text-primary">TRANSFORMATIONS</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                See what our members have achieved with consistent training and proper nutrition.
+            </p>
+            
+            <!-- Before/After Slider -->
+            <div class="before-after-container rounded-lg shadow-xl mb-12">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Before" class="before-image">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="After" class="after-image" style="width: 50%;">
+                <div class="slider-handle"></div>
+            </div>
+            
+            <!-- Transformation Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="relative group overflow-hidden rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                         alt="Transformation 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <h3 class="impact-text text-xl text-white">JASON M.</h3>
+                        <p class="text-gray-300">Lost 18kg in 12 weeks</p>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Transformation 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <h3 class="impact-text text-xl text-white">SARAH K.</h3>
+                        <p class="text-gray-300">First amateur fight at 35</p>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Transformation 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <h3 class="impact-text text-xl text-white">MIKE T.</h3>
+                        <p class="text-gray-300">Gained 5kg muscle</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fighter of the Month -->
+            <div class="bg-darker rounded-lg p-8 mb-12">
+                <h3 class="impact-text text-2xl text-center mb-8">
+                    <span class="text-primary">FIGHTER</span> OF THE MONTH
+                </h3>
+                
+                <div class="flex flex-col lg:flex-row items-center gap-8">
+                    <div class="lg:w-1/3">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                             alt="Fighter of the Month" class="w-full h-auto rounded-lg shadow-lg">
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <h4 class="impact-text text-xl mb-2">JASON M.</h4>
+                        <p class="text-secondary mb-4">Lost 18kg in 12 weeks</p>
+                        
+                        <p class="text-gray-300 mb-6">
+                            "I never thought I could stick with any fitness program, but Tony's boxing classes kept me motivated. The combination of skill development and intense workouts made it fun while getting incredible results."
+                        </p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-dark p-3 rounded text-center">
+                                <p class="impact-text text-primary text-xl">18kg</p>
+                                <p class="text-gray-300 text-sm">Weight Lost</p>
+                            </div>
+                            <div class="bg-dark p-3 rounded text-center">
+                                <p class="impact-text text-primary text-xl">12</p>
+                                <p class="text-gray-300 text-sm">Weeks</p>
+                            </div>
+                            <div class="bg-dark p-3 rounded text-center">
+                                <p class="impact-text text-primary text-xl">100%</p>
+                                <p class="text-gray-300 text-sm">Attendance</p>
+                            </div>
+                            <div class="bg-dark p-3 rounded text-center">
+                                <p class="impact-text text-primary text-xl">3x</p>
+                                <p class="text-gray-300 text-sm">Per Week</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="inline-block bg-primary hover:bg-red-600 text-white px-8 py-3 rounded-full font-bold transition">
+                    SHARE YOUR TRANSFORMATION
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition & Recovery Section -->
+    <section id="nutrition" class="py-16 bg-darker">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-4">
+                NUTRITION & <span class="text-primary">RECOVERY</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                Fuel your body right and recover smarter to maximize your results.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Vegan -->
+                <div class="nutrition-card p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-leaf text-white text-xl"></i>
+                        </div>
+                        <h3 class="impact-text text-xl">VEGAN</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Sample Meal Plan</h4>
+                        <ul class="text-gray-300 space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Breakfast: Tofu scramble with spinach
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Snack: Peanut butter & banana
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Lunch: Lentil curry with quinoa
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Dinner: Chickpea stir-fry
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Key Supplements</h4>
+                        <p class="text-gray-300">
+                            B12, Plant-based protein, Omega-3 (algae), Creatine
+                        </p>
+                    </div>
+                    
+                    <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-bold transition">
+                        DOWNLOAD VEGAN GUIDE
+                    </button>
+                </div>
+                
+                <!-- Vegetarian -->
+                <div class="nutrition-card p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-carrot text-white text-xl"></i>
+                        </div>
+                        <h3 class="impact-text text-xl">VEGETARIAN</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Sample Meal Plan</h4>
+                        <ul class="text-gray-300 space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Breakfast: Greek yogurt with berries
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Snack: Hard-boiled eggs
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Lunch: Halloumi & quinoa salad
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Dinner: Vegetable lasagna
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Key Supplements</h4>
+                        <p class="text-gray-300">
+                            Whey protein, Omega-3, Vitamin D, Creatine
+                        </p>
+                    </div>
+                    
+                    <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-dark py-2 rounded font-bold transition">
+                        DOWNLOAD VEGETARIAN GUIDE
+                    </button>
+                </div>
+                
+                <!-- Standard -->
+                <div class="nutrition-card p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <h3 class="impact-text text-xl">STANDARD</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Sample Meal Plan</h4>
+                        <ul class="text-gray-300 space-y-2">
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Breakfast: Scrambled eggs with avocado
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Snack: Chicken & rice
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Lunch: Salmon with sweet potato
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary mr-2">•</span>
+                                Dinner: Lean beef stir-fry
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="text-secondary mb-2">Key Supplements</h4>
+                        <p class="text-gray-300">
+                            Whey protein, Omega-3, Vitamin D, Creatine, ZMA
+                        </p>
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition">
+                        DOWNLOAD STANDARD GUIDE
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Recovery Section -->
+            <div class="bg-dark rounded-lg p-8">
+                <h3 class="impact-text text-2xl text-center mb-8">
+                    <span class="text-primary">RECOVERY</span> PROTOCOLS
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="impact-text text-xl mb-4 text-secondary">POST-WORKOUT</h4>
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">0-30 Minutes After</h5>
+                            <p class="text-gray-300">
+                                Hydrate with electrolytes, consume protein + carbs, begin light stretching
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">1-2 Hours After</h5>
+                            <p class="text-gray-300">
+                                Full meal with protein, complex carbs, and healthy fats
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">Evening</h5>
+                            <p class="text-gray-300">
+                                Foam rolling, contrast shower (hot/cold), magnesium supplement
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="impact-text text-xl mb-4 text-secondary">REST DAY</h4>
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">Morning</h5>
+                            <p class="text-gray-300">
+                                Light mobility work, walk or yoga, focus on hydration
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">Nutrition</h5>
+                            <p class="text-gray-300">
+                                Maintain protein intake, slightly reduce carbs, increase healthy fats
+                            </p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h5 class="impact-text text-lg mb-2">Evening</h5>
+                            <p class="text-gray-300">
+                                Epsom salt bath, meditation, ensure 7-9 hours sleep
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="impact-text text-3xl md:text-4xl text-center mb-4">
+                GET IN <span class="text-primary">TOUCH</span>
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+                Have questions? Want to book your first session? Reach out to us today.
+            </p>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-gray-300 mb-2">Name</label>
+                            <input type="text" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 mb-2">Phone</label>
+                            <input type="tel" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 mb-2">Message</label>
+                            <textarea class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary" rows="5"></textarea>
+                        </div>
+                        
+                        <button class="w-full bg-primary hover:bg-red-600 text-white py-3 rounded font-bold transition">
+                            SEND MESSAGE
+                        </button>
+                    </form>
+                    
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
+                            <i class="fab fa-facebook-f mr-2"></i> Facebook
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
+                            <i class="fab fa-instagram mr-2"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-darker rounded-lg p-6 h-full">
+                        <h3 class="impact-text text-xl mb-6">GYM LOCATION</h3>
+                        
+                        <div class="relative h-64 mb-6 rounded-lg overflow-hidden">
+                            <!-- Google Map Placeholder -->
+                            <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-4xl text-primary"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="impact-text">ADDRESS</h4>
+                                    <p class="text-gray-300">123 Fight Street, London, UK</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-primary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="impact-text">OPENING HOURS</h4>
+                                    <p class="text-gray-300">Monday - Friday: 6AM - 9PM</p>
+                                    <p class="text-gray-300">Saturday: 8AM - 6PM</p>
+                                    <p class="text-gray-300">Sunday: 9AM - 2PM</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-primary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="impact-text">PHONE</h4>
+                                    <p class="text-gray-300">+44 123 456 7890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-primary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="impact-text">EMAIL</h4>
+                                    <p class="text-gray-300">info@fightingfit.com</p>
                                 </div>
                             </div>
                         </div>
@@ -277,547 +1250,156 @@
             </div>
         </div>
     </section>
-    
-    <!-- Featured Tracks -->
-    <section id="music" class="py-12 bg-black/50 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 logo-font">
-                    <span class="gradient-text">Latest</span> <span class="text-white">Releases</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl">
-                    Explore the most recent sonic experiments from Mr.FLEN's studio. Each track is a journey into uncharted audio territories.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Track 1 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Neon Dreams</h3>
-                        <p class="text-gray-400 text-sm mb-3">Single • 2023</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>2:45</span>
-                            <span>128,402 plays</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Track 2 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Digital Mirage</h3>
-                        <p class="text-gray-400 text-sm mb-3">Quantum Echoes • 2023</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>3:22</span>
-                            <span>98,756 plays</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Track 3 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Static Reverie</h3>
-                        <p class="text-gray-400 text-sm mb-3">Quantum Echoes • 2023</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>4:15</span>
-                            <span>87,321 plays</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Track 4 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1511671782772-c97d3e27ca9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Fractal Memories</h3>
-                        <p class="text-gray-400 text-sm mb-3">Single • 2022</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>3:48</span>
-                            <span>156,902 plays</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Track 5 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Midnight Circuit</h3>
-                        <p class="text-gray-400 text-sm mb-3">Single • 2022</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>2:56</span>
-                            <span>143,567 plays</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Track 6 -->
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl overflow-hidden transition-all duration-300 border border-gray-800/50 album-art">
-                    <div class="relative aspect-square">
-                        <img src="https://images.unsplash.com/photo-1619983081563-430f63602796?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Track Cover" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-5">
-                            <button class="absolute top-4 right-4 bg-black/70 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fas fa-ellipsis-h"></i>
-                            </button>
-                            <button class="absolute bottom-4 right-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center transition-all duration-300 transform hover:scale-105">
-                                <i class="fas fa-play"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-white font-bold text-lg mb-1">Holographic Love</h3>
-                        <p class="text-gray-400 text-sm mb-3">Single • 2021</p>
-                        <div class="waveform rounded-md mb-2"></div>
-                        <div class="flex justify-between text-xs text-gray-500">
-                            <span>3:12</span>
-                            <span>201,845 plays</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mt-12 text-center">
-                <button class="border border-purple-500 hover:bg-purple-900/30 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 inline-flex items-center">
-                    <span>View All Tracks</span>
-                    <i class="fas fa-arrow-right ml-2"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-    
-    <!-- About Section -->
-    <section id="about" class="py-16 bg-gradient-to-b from-black/50 to-gray-900/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
-                <div class="mb-12 lg:mb-0">
-                    <div class="relative aspect-square max-w-lg mx-auto rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1549213783-8284d0336c4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Mr.FLEN" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                    </div>
-                </div>
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6 logo-font">
-                        <span class="gradient-text">About</span> <span class="text-white">Mr.FLEN</span>
-                    </h2>
-                    <p class="text-gray-300 mb-6">
-                        Mr.FLEN is an experimental electronic music producer pushing the boundaries of sound design and composition. With a background in both classical music and digital audio engineering, FLEN creates immersive sonic experiences that defy genre conventions.
-                    </p>
-                    <p class="text-gray-300 mb-6">
-                        Drawing inspiration from quantum physics, cyberpunk aesthetics, and human emotion, each track is a carefully crafted journey through uncharted audio landscapes. The result is music that feels both futuristic and deeply human.
-                    </p>
-                    <p class="text-gray-300 mb-8">
-                        Since 2018, Mr.FLEN has released over 50 tracks and collaborated with visual artists, game developers, and filmmakers to create multimedia experiences that blend sound and vision in innovative ways.
-                    </p>
-                    
-                    <div class="mb-8">
-                        <h3 class="text-xl font-bold text-white mb-4">Follow Mr.FLEN</h3>
-                        <div class="flex space-x-4">
-                            <a href="#" class="bg-gray-800 hover:bg-blue-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" class="bg-gray-800 hover:bg-purple-600 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="#" class="bg-gray-800 hover:bg-red-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-youtube"></i>
-                            </a>
-                            <a href="#" class="bg-gray-800 hover:bg-green-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-spotify"></i>
-                            </a>
-                            <a href="#" class="bg-gray-800 hover:bg-orange-500 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-soundcloud"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
-                        <p class="text-gray-300 mb-4">Get exclusive updates, unreleased tracks, and behind-the-scenes content.</p>
-                        <div class="flex">
-                            <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-full max-w-xs">
-                            <button class="gradient-bg hover:opacity-90 text-white font-bold py-3 px-6 rounded-r-lg transition-all duration-300">
-                                Subscribe
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-black/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4 logo-font">
-                    <span class="gradient-text">Get In</span> <span class="text-white">Touch</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">
-                    For bookings, collaborations, or just to say hello, reach out through any of these channels.
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
-                    <div class="bg-purple-600/20 text-purple-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-envelope text-xl"></i>
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Email</h3>
-                    <p class="text-gray-400 mb-4">For all inquiries</p>
-                    <a href="mailto:contact@mrflen.com" class="text-purple-400 hover:text-purple-300">contact@mrflen.com</a>
-                </div>
-                
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
-                    <div class="bg-blue-600/20 text-blue-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
-                        <i class="fab fa-twitter text-xl"></i>
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Twitter</h3>
-                    <p class="text-gray-400 mb-4">Daily updates</p>
-                    <a href="#" class="text-blue-400 hover:text-blue-300">@mrflenmusic</a>
-                </div>
-                
-                <div class="bg-gray-900/50 hover:bg-gray-800/70 rounded-xl p-6 transition-all duration-300 border border-gray-800/50 text-center">
-                    <div class="bg-pink-600/20 text-pink-400 rounded-full h-12 w-12 flex items-center justify-center mx-auto mb-4">
-                        <i class="fab fa-instagram text-xl"></i>
-                    </div>
-                    <h3 class="text-white font-bold text-lg mb-2">Instagram</h3>
-                    <p class="text-gray-400 mb-4">Visual stories</p>
-                    <a href="#" class="text-pink-400 hover:text-pink-300">@mrflen</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+
     <!-- Footer -->
-    <footer class="bg-black py-12 border-t border-gray-800/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <div class="flex items-center mb-4">
-                        <div class="h-8 w-8 rounded-full gradient-bg flex items-center justify-center">
-                            <span class="logo-font text-white text-xs">MF</span>
-                        </div>
-                        <span class="logo-font text-white ml-2 text-xl">Mr.<span class="gradient-text">FLEN</span></span>
+    <footer class="bg-darker py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-fist-raised text-2xl text-white"></i>
                     </div>
-                    <p class="text-gray-400 text-sm">
-                        Pushing sonic boundaries since 2018. Experimental electronic music for the digital age.
-                    </p>
+                    <a href="#" class="impact-text text-2xl text-white">FIGHTING <span class="text-primary">FIT</span></a>
                 </div>
                 
-                <div>
-                    <h3 class="text-white font-bold text-lg mb-4">Explore</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
-                        <li><a href="#music" class="text-gray-400 hover:text-white transition-colors duration-300">Music</a></li>
-                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors duration-300">About</a></li>
-                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Cookies</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Licensing</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3 class="text-white font-bold text-lg mb-4">Subscribe</h3>
-                    <p class="text-gray-400 text-sm mb-4">
-                        Get the latest releases and news straight to your inbox.
-                    </p>
-                    <div class="flex">
-                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-full">
-                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-r-lg transition-all duration-300">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-primary transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800/50 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-500 text-sm mb-4 md:mb-0">
-                    &copy; 2023 Mr.FLEN. All rights reserved.
-                </p>
-                <div class="flex space-x-6">
-                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                    <a href="#" class="text-gray-500 hover:text-white transition-colors duration-300">
-                        <i class="fab fa-spotify"></i>
-                    </a>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="impact-text text-lg mb-4">QUICK LINKS</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-primary transition">About Tony</a></li>
+                        <li><a href="#plan" class="text-gray-400 hover:text-primary transition">Build Your Plan</a></li>
+                        <li><a href="#classes" class="text-gray-400 hover:text-primary transition">Classes</a></li>
+                        <li><a href="#results" class="text-gray-400 hover:text-primary transition">Results</a></li>
+                    </ul>
                 </div>
+                
+                <div>
+                    <h4 class="impact-text text-lg mb-4">CLASSES</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Beginners Boxing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Advanced Boxing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Bootcamp</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">1-on-1 Coaching</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Fight Prep</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="impact-text text-lg mb-4">RESOURCES</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Nutrition Guides</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Recovery Tips</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Video Library</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="impact-text text-lg mb-4">LEGAL</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Cookie Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800">
+                <p class="text-gray-400 text-center">
+                    &copy; 2023 Fighting Fit. All rights reserved.
+                </p>
             </div>
         </div>
     </footer>
-    
-    <!-- Mini Player (fixed at bottom) -->
-    <div class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800/50 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3">
-                <div class="flex items-center space-x-4 w-1/4">
-                    <div class="h-12 w-12 rounded-md overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Now Playing" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <h4 class="text-white font-medium text-sm">Digital Mirage</h4>
-                        <p class="text-gray-400 text-xs">Mr.FLEN</p>
-                    </div>
-                </div>
-                
-                <div class="flex items-center justify-center space-x-6 w-2/4">
-                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
-                        <i class="fas fa-random"></i>
-                    </button>
-                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
-                        <i class="fas fa-step-backward"></i>
-                    </button>
-                    <button class="bg-purple-600 hover:bg-purple-700 text-white rounded-full h-10 w-10 flex items-center justify-center transition-all duration-300">
-                        <i class="fas fa-play"></i>
-                    </button>
-                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
-                        <i class="fas fa-step-forward"></i>
-                    </button>
-                    <button class="text-gray-400 hover:text-white transition-colors duration-300">
-                        <i class="fas fa-redo"></i>
-                    </button>
-                </div>
-                
-                <div class="flex items-center justify-end space-x-4 w-1/4">
-                    <div class="audio-wave hidden sm:flex">
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
-                    <div class="flex items-center">
-                        <button class="text-gray-400 hover:text-white mr-2">
-                            <i class="fas fa-volume-up"></i>
-                        </button>
-                        <div class="volume-bar">
-                            <div class="volume-fill"></div>
-                        </div>
-                    </div>
-                    <div class="text-gray-400 text-xs hidden sm:block">
-                        2:14 / 3:22
-                    </div>
-                </div>
-            </div>
-            
-            <div class="progress-bar">
-                <div class="progress-fill"></div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Admin Panel Modal (hidden by default) -->
-    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden overflow-y-auto">
-        <div class="min-h-screen flex items-center justify-center p-4">
-            <div class="bg-gray-900 rounded-xl shadow-2xl w-full max-w-4xl border border-gray-800 overflow-hidden">
-                <div class="flex justify-between items-center border-b border-gray-800 p-6">
-                    <h3 class="text-2xl font-bold text-white">Admin Panel</h3>
-                    <button id="close-admin-modal" class="text-gray-400 hover:text-white">
-                        <i class="fas fa-times text-xl"></i>
-                    </button>
-                </div>
-                
-                <div class="p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
-                            <h4 class="text-lg font-semibold text-white mb-4">Upload Track</h4>
-                            <div class="border-2 border-dashed border-gray-700 rounded-lg p-8 text-center hover:border-purple-500 transition-colors duration-300 cursor-pointer">
-                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-500 mb-3"></i>
-                                <p class="text-gray-400 mb-2">Drag & drop audio files here</p>
-                                <p class="text-gray-500 text-sm">MP3 or WAV, max 50MB</p>
-                                <input type="file" class="hidden" accept=".mp3,.wav">
-                            </div>
-                            <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-4 rounded-lg w-full mt-4 transition-all duration-300">
-                                Upload Selected Files
-                            </button>
-                        </div>
-                        
-                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
-                            <h4 class="text-lg font-semibold text-white mb-4">Track Metadata</h4>
-                            <div class="space-y-4">
-                                <div>
-                                    <label class="text-gray-400 text-sm block mb-1">Track Title</label>
-                                    <input type="text" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
-                                </div>
-                                <div>
-                                    <label class="text-gray-400 text-sm block mb-1">Album/EP</label>
-                                    <input type="text" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
-                                </div>
-                                <div>
-                                    <label class="text-gray-400 text-sm block mb-1">Release Date</label>
-                                    <input type="date" class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-600">
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700">
-                            <h4 class="text-lg font-semibold text-white mb-4">Cover Art</h4>
-                            <div class="border-2 border-dashed border-gray-700 rounded-lg aspect-square flex items-center justify-center hover:border-purple-500 transition-colors duration-300 cursor-pointer mb-4">
-                                <div class="text-center">
-                                    <i class="fas fa-image text-3xl text-gray-500 mb-2"></i>
-                                    <p class="text-gray-400 text-sm">Upload cover image</p>
-                                </div>
-                                <input type="file" class="hidden" accept="image/*">
-                            </div>
-                            <div class="flex items-center">
-                                <input type="checkbox" id="allow-download" class="mr-2">
-                                <label for="allow-download" class="text-gray-400 text-sm">Allow download</label>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-gray-800/50 rounded-lg p-6 border border-gray-700 mb-6">
-                        <h4 class="text-lg font-semibold text-white mb-4">Track Description</h4>
-                        <textarea class="bg-gray-900 border border-gray-700 text-white rounded-lg px-4 py-2 w-full h-32 focus:outline-none focus:ring-2 focus:ring-purple-600" placeholder="Add lyrics, production notes, credits..."></textarea>
-                    </div>
-                    
-                    <div class="flex justify-end space-x-4">
-                        <button class="border border-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-6 rounded-lg transition-all duration-300">
-                            Cancel
-                        </button>
-                        <button class="gradient-bg hover:opacity-90 text-white font-bold py-2 px-6 rounded-lg transition-all duration-300">
-                            Save & Publish
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Admin Login Button (fixed) -->
-    <button id="admin-login-btn" class="fixed bottom-20 right-6 bg-purple-600 hover:bg-purple-700 text-white rounded-full h-12 w-12 flex items-center justify-center shadow-lg z-40 transition-all duration-300">
-        <i class="fas fa-lock"></i>
-    </button>
-    
+
     <script>
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', function() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
         
-        // Admin panel toggle
-        document.getElementById('admin-login-btn').addEventListener('click', function() {
-            document.getElementById('admin-modal').classList.remove('hidden');
-        });
-        
-        document.getElementById('close-admin-modal').addEventListener('click', function() {
-            document.getElementById('admin-modal').classList.add('hidden');
-        });
-        
-        // Simulate waveform animation on track hover
-        const trackCards = document.querySelectorAll('.album-art');
-        trackCards.forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                const waveform = this.querySelector('.waveform');
-                if (waveform) {
-                    waveform.style.animationPlayState = 'running';
-                }
-            });
+        // Plan Builder Steps Navigation
+        function nextStep(next) {
+            const currentStep = next - 1;
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${next}`).classList.remove('hidden');
             
-            card.addEventListener('mouseleave', function() {
-                const waveform = this.querySelector('.waveform');
-                if (waveform) {
-                    waveform.style.animationPlayState = 'paused';
-                }
+            // Update progress bar
+            const progressPercentage = (next / 4) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+            document.getElementById('step-indicator').textContent = `Step ${next} of 4`;
+        }
+        
+        function prevStep(prev) {
+            const currentStep = prev + 1;
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${prev}`).classList.remove('hidden');
+            
+            // Update progress bar
+            const progressPercentage = (prev / 4) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+            document.getElementById('step-indicator').textContent = `Step ${prev} of 4`;
+        }
+        
+        // Class Filter
+        const classFilters = document.querySelectorAll('.class-filter');
+        const classCards = document.querySelectorAll('.class-card');
+        
+        classFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Update active filter
+                classFilters.forEach(f => f.classList.remove('bg-primary', 'text-white'));
+                classFilters.forEach(f => f.classList.add('bg-dark', 'hover:bg-gray-700'));
+                filter.classList.add('bg-primary', 'text-white');
+                filter.classList.remove('bg-dark', 'hover:bg-gray-700');
+                
+                // Filter classes
+                const filterValue = filter.textContent.trim().toLowerCase();
+                
+                classCards.forEach(card => {
+                    if (filterValue === 'all classes') {
+                        card.classList.remove('hidden');
+                    } else {
+                        const cardType = card.dataset.type;
+                        if (filterValue.includes(cardType)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    }
+                });
             });
         });
         
-        // Simulate audio wave animation in mini player
-        setInterval(() => {
-            const audioWaves = document.querySelectorAll('.audio-wave div');
-            audioWaves.forEach(wave => {
-                const randomHeight = Math.random() * 0.4 + 0.8;
-                wave.style.transform = `scaleY(${randomHeight})`;
-            });
-        }, 300);
+        // Before/After Slider
+        const beforeAfterContainer = document.querySelector('.before-after-container');
+        const afterImage = document.querySelector('.after-image');
+        const sliderHandle = document.querySelector('.slider-handle');
         
-        // Simulate progress bar movement
-        setInterval(() => {
-            const progressFill = document.querySelector('.progress-fill');
-            if (progressFill) {
-                const currentWidth = parseFloat(progressFill.style.width || '0');
-                const newWidth = (currentWidth + 0.2) % 100;
-                progressFill.style.width = `${newWidth}%`;
-            }
-        }, 1000);
-    </script>
+        let isDragging = false;
+        
+        sliderHandle.addEventListener('moused
 <p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
 </html>
