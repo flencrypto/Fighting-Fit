@@ -7,96 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
-        // Form submission functions
-        function submitContactForm() {
-            alert('Thank you for your message! We will get back to you soon.');
-            // In a real implementation, this would submit the form data to a server
-            document.querySelector('#contact form').reset();
-        }
-        
-        function bookClass(className) {
-            alert(`Thank you for your interest in ${className}! We will contact you shortly to confirm your booking.`);
-        }
-        
-        // Plan builder data collection
-        let planData = {
-            gender: 'male',
-            age: 30,
-            height: 175,
-            weight: 75,
-            fitnessLevel: 1,
-            diet: 'vegan',
-            timeAvailable: '3-4',
-            goal: 'fat-loss',
-            timeframe: '4',
-            commitment: 'casual',
-            injuries: '',
-            email: ''
-        };
-        
-        // Update plan data when form values change
-        document.querySelectorAll('input[name="gender"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                planData.gender = this.value;
-            });
-        });
-        
-        document.getElementById('age').addEventListener('input', function() {
-            planData.age = this.value;
-        });
-        
-        document.getElementById('height').addEventListener('input', function() {
-            planData.height = this.value;
-        });
-        
-        document.getElementById('weight').addEventListener('input', function() {
-            planData.weight = this.value;
-        });
-        
-        document.querySelectorAll('.fitness-level').forEach(button => {
-            button.addEventListener('click', function() {
-                planData.fitnessLevel = this.dataset.level;
-            });
-        });
-        
-        document.querySelectorAll('.diet-type').forEach(button => {
-            button.addEventListener('click', function() {
-                planData.diet = this.dataset.diet;
-            });
-        });
-        
-        document.querySelectorAll('.time-available').forEach(button => {
-            button.addEventListener('click', function() {
-                planData.timeAvailable = this.dataset.time;
-            });
-        });
-        
-        document.querySelectorAll('.goal').forEach(button => {
-            button.addEventListener('click', function() {
-                planData.goal = this.dataset.goal;
-            });
-        });
-        
-        document.querySelectorAll('.timeframe').forEach(button => {
-            button.addEventListener('click', function() {
-                planData.timeframe = this.dataset.timeframe;
-            });
-        });
-        
-        document.querySelectorAll('input[name="commitment"]').forEach(radio => {
-            radio.addEventListener('change', function() {
-                planData.commitment = this.id;
-            });
-        });
-        
-        document.getElementById('injuries').addEventListener('input', function() {
-            planData.injuries = this.value;
-        });
-        
-        document.getElementById('plan-email').addEventListener('input', function() {
-            planData.email = this.value;
-        });
-tailwind.config = {
+        tailwind.config = {
             theme: {
                 extend: {
                     colors: {
@@ -293,8 +204,8 @@ tailwind.config = {
 </head>
 <body class="bg-dark text-white">
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/1234567890" class="whatsapp-float">
-<i class="fab fa-whatsapp"></i>
+    <a href="https://wa.me/yournumber" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- Navigation -->
@@ -339,9 +250,8 @@ tailwind.config = {
     <!-- Hero Section -->
     <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
         <video autoplay muted loop class="hero-video">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-boxer-training-with-punching-bag-1232-large.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-</video>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-boxer-training-with-punching-bag-1232-large.mp4" type="video/mp4">
+        </video>
         
         <div class="hero-content container mx-auto px-6 text-center z-10">
             <h1 class="impact-text text-4xl md:text-6xl lg:text-7xl mb-6">
@@ -595,28 +505,28 @@ tailwind.config = {
                             
                             <div>
                                 <label class="block text-gray-300 mb-2">Age</label>
-                            <input type="number" id="age" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="16" max="80" value="30">
+                            <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="16" max="80" value="30" required>
 </div>
                             
                             <div>
                                 <label class="block text-gray-300 mb-2">Height (cm)</label>
-                            <input type="number" id="height" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="140" max="220" value="175">
+                            <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="140" max="220" value="175" required>
 </div>
                             
                             <div>
                                 <label class="block text-gray-300 mb-2">Weight (kg)</label>
-                            <input type="number" id="weight" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="40" max="150" value="75">
+                            <input type="number" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" min="40" max="150" value="75" required>
 </div>
                         </div>
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Current Fitness Level</label>
                             <div class="grid grid-cols-5 gap-2">
-                                <button class="fitness-level bg-primary text-white py-2 rounded" data-level="1">1 - Beginner</button>
-                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded" data-level="2">2</button>
-                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded" data-level="3">3 - Intermediate</button>
-                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded" data-level="4">4</button>
-                                <button class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded" data-level="5">5 - Advanced</button>
+                            <button type="button" class="fitness-level bg-primary text-white py-2 rounded">1 - Beginner</button>
+                            <button type="button" class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">2</button>
+                            <button type="button" class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">3 - Intermediate</button>
+                            <button type="button" class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">4</button>
+                            <button type="button" class="fitness-level bg-dark hover:bg-gray-700 py-2 rounded">5 - Advanced</button>
 </div>
                         </div>
                         
@@ -637,52 +547,52 @@ tailwind.config = {
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Diet Type</label>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <button class="diet-type bg-primary text-white py-3 px-4 rounded-lg" data-diet="vegan">
-<i class="fas fa-leaf mr-2"></i> Vegan
+                            <button type="button" class="diet-type bg-primary text-white py-3 px-4 rounded-lg">
+                                    <i class="fas fa-leaf mr-2"></i> Vegan
                                 </button>
-                                <button class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-diet="vegetarian">
-<i class="fas fa-carrot mr-2"></i> Vegetarian
+                                <button type="button" class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    <i class="fas fa-carrot mr-2"></i> Vegetarian
                                 </button>
-                                <button class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-diet="standard">
-<i class="fas fa-utensils mr-2"></i> Standard
+                                <button type="button" class="diet-type bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    <i class="fas fa-utensils mr-2"></i> Standard
                                 </button>
-                            </div>
+</div>
                         </div>
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Time Available Per Week</label>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <button class="time-available bg-primary text-white py-3 px-4 rounded-lg" data-time="3-4">
-3-4 hours
+                            <button type="button" class="time-available bg-primary text-white py-3 px-4 rounded-lg">
+                                    3-4 hours
                                 </button>
-                                <button class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-time="5-6">
-5-6 hours
+                                <button type="button" class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    5-6 hours
                                 </button>
-                                <button class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-time="7+">
-7+ hours
+                            <button type="button" class="time-available bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    7+ hours
                                 </button>
-                            </div>
+</div>
                         </div>
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Primary Goal</label>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <button class="goal bg-primary text-white py-3 px-4 rounded-lg" data-goal="fat-loss">
-Fat Loss
+                            <button type="button" class="goal bg-primary text-white py-3 px-4 rounded-lg">
+                                    Fat Loss
                                 </button>
-                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-goal="conditioning">
-Conditioning
+                                <button type="button" class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Conditioning
                                 </button>
-                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-goal="toning">
-Toning
+                                <button type="button" class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Toning
                                 </button>
-                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-goal="boxing-skills">
-Boxing Skills
+                                <button type="button" class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Boxing Skills
                                 </button>
-                                <button class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-goal="fight-prep">
-Fight Prep
+                                <button type="button" class="goal bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    Fight Prep
                                 </button>
-                            </div>
+</div>
                         </div>
                         
                         <div class="flex justify-between">
@@ -702,16 +612,16 @@ Fight Prep
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Target Timeframe</label>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <button class="timeframe bg-primary text-white py-3 px-4 rounded-lg" data-timeframe="4">
-4 weeks
+                            <button type="button" class="timeframe bg-primary text-white py-3 px-4 rounded-lg">
+                                    4 weeks
                                 </button>
-                                <button class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-timeframe="6">
-6 weeks
+                                <button type="button" class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    6 weeks
                                 </button>
-                                <button class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg" data-timeframe="12">
-12 weeks
+                                <button type="button" class="timeframe bg-dark hover:bg-gray-700 py-3 px-4 rounded-lg">
+                                    12 weeks
                                 </button>
-                            </div>
+</div>
                         </div>
                         
                         <div class="mb-8">
@@ -734,8 +644,8 @@ Fight Prep
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Any injuries or limitations?</label>
-                        <textarea id="injuries" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" rows="3" placeholder="E.g. Bad knee, shoulder pain, etc."></textarea>
-</div>
+                            <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" rows="3" placeholder="E.g. Bad knee, shoulder pain, etc."></textarea>
+                        </div>
                         
                         <div class="flex justify-between">
                             <button onclick="prevStep(2)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
@@ -774,7 +684,7 @@ Fight Prep
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Email Address</label>
-                            <input type="email" id="plan-email" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" placeholder="Enter your email to receive your plan">
+                            <input type="email" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" placeholder="Enter your email to receive your plan" required>
 </div>
                         
                         <div class="flex flex-col space-y-4">
@@ -855,7 +765,7 @@ Fight Prep
                             <i class="fas fa-user mr-2"></i>
                             <span>Tony</span>
                         </div>
-                        <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition" onclick="bookClass('Beginners Boxing')">
+                        <button type="button" class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition">
                             BOOK NOW
                         </button>
 </div>
@@ -888,7 +798,7 @@ Fight Prep
                             <i class="fas fa-user mr-2"></i>
                             <span>Tony</span>
                         </div>
-                        <button class="w-full bg-secondary hover:bg-yellow-500 text-dark py-2 rounded font-bold transition" onclick="bookClass('High Intensity Bootcamp')">
+                        <button type="button" class="w-full bg-secondary hover:bg-yellow-500 text-dark py-2 rounded font-bold transition">
                             BOOK NOW
                         </button>
 </div>
@@ -921,10 +831,11 @@ Fight Prep
                             <i class="fas fa-user mr-2"></i>
                             <span>Tony</span>
                         </div>
-                        <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition" onclick="bookClass('1-on-1 Coaching')">
+                        
+                        <button class="w-full bg-primary hover:bg-red-600 text-white py-2 rounded font-bold transition">
                             BOOK NOW
                         </button>
-</div>
+                    </div>
                 </div>
             </div>
             
@@ -956,8 +867,8 @@ Fight Prep
             </div>
             
             <!-- Transformation Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div class="relative group overflow-hidden rounded-lg h-64">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="relative group overflow-hidden rounded-lg h-64">
                     <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
                          alt="Transformation 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
@@ -1129,11 +1040,10 @@ Fight Prep
                             Whey protein, Omega-3, Vitamin D, Creatine
                         </p>
                     </div>
-                    
-                    <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-dark py-2 rounded font-bold transition">
-                        DOWNLOAD VEGETARIAN GUIDE
-                    </button>
-                </div>
+                        <button type="button" class="w-full bg-yellow-500 hover:bg-yellow-600 text-dark py-2 rounded font-bold transition">
+                            DOWNLOAD VEGETARIAN GUIDE
+                        </button>
+</div>
                 
                 <!-- Standard -->
                 <div class="nutrition-card p-6 rounded-lg shadow-lg">
@@ -1270,11 +1180,10 @@ Fight Prep
                             <label class="block text-gray-300 mb-2">Message</label>
                             <textarea class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary" rows="5"></textarea>
                         </div>
-                        
-                        <button class="w-full bg-primary hover:bg-red-600 text-white py-3 rounded font-bold transition">
+                        <button type="submit" class="w-full bg-primary hover:bg-red-600 text-white py-3 rounded font-bold transition">
                             SEND MESSAGE
                         </button>
-                    </form>
+</form>
                     
                     <div class="mt-8 flex flex-col sm:flex-row gap-4">
                         <a href="#" class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
@@ -1417,7 +1326,6 @@ Fight Prep
             </div>
         </div>
     </footer>
-
     <script>
         // Mobile Menu Toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
@@ -1426,14 +1334,16 @@ Fight Prep
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
-        
+
         // Close mobile menu when clicking on a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
+        const mobileLinks = document.querySelectorAll('#mobile-menu a');
+        mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
             });
         });
-// Plan Builder Steps Navigation
+
+        // Plan Builder Steps Navigation
         function nextStep(next) {
             const currentStep = next - 1;
             document.getElementById(`step-${currentStep}`).classList.add('hidden');
@@ -1463,8 +1373,11 @@ Fight Prep
         classFilters.forEach(filter => {
             filter.addEventListener('click', () => {
                 // Update active filter
-                classFilters.forEach(f => f.classList.remove('bg-primary', 'text-white'));
-                classFilters.forEach(f => f.classList.add('bg-dark', 'hover:bg-gray-700'));
+                classFilters.forEach(f => {
+                    f.classList.remove('bg-primary', 'text-white');
+                    f.classList.add('bg-dark', 'hover:bg-gray-700');
+                });
+                
                 filter.classList.add('bg-primary', 'text-white');
                 filter.classList.remove('bg-dark', 'hover:bg-gray-700');
                 
@@ -1485,6 +1398,7 @@ Fight Prep
                 });
             });
         });
+        
         // Before/After Slider
         const beforeAfterContainer = document.querySelector('.before-after-container');
         const afterImage = document.querySelector('.after-image');
@@ -1492,121 +1406,94 @@ Fight Prep
         
         let isDragging = false;
         
-        function handleSliderMove(e) {
-            if (!isDragging) return;
+        // Fix the broken event listener
+        if (sliderHandle) {
+            sliderHandle.addEventListener('mousedown', () => {
+                isDragging = true;
+            });
             
-            const containerRect = beforeAfterContainer.getBoundingClientRect();
-            let xPosition = e.clientX - containerRect.left;
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const containerRect = beforeAfterContainer.getBoundingClientRect();
+                const x = e.clientX - containerRect.left;
+                const widthPercentage = (x / containerRect.width) * 100;
+                
+                if (widthPercentage >= 0 && widthPercentage <= 100) {
+                    afterImage.style.width = `${widthPercentage}%`;
+                    sliderHandle.style.left = `${widthPercentage}%`;
+                }
+            });
             
-            // Keep within container bounds
-            xPosition = Math.max(0, Math.min(xPosition, containerRect.width));
-            
-            // Calculate percentage and update slider position
-            const percentage = (xPosition / containerRect.width) * 100;
-            afterImage.style.width = `${percentage}%`;
-            sliderHandle.style.left = `${percentage}%`;
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
         }
         
-        function handleSliderEnd() {
-            isDragging = false;
-            document.removeEventListener('mousemove', handleSliderMove);
-            document.removeEventListener('mouseup', handleSliderEnd);
-            document.removeEventListener('touchmove', handleSliderMove);
-            document.removeEventListener('touchend', handleSliderEnd);
-        }
-        
-        function handleSliderStart(e) {
-            e.preventDefault();
-            isDragging = true;
+        // Form button interactions
+        document.querySelectorAll('.fitness-level, .diet-type, .time-available, .goal, .timeframe').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active state from siblings
+                this.parentElement.querySelectorAll('button').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-dark', 'hover:bg-gray-700'));
+            });
             
-            // Add event listeners for drag
-            document.addEventListener('mousemove', handleSliderMove);
-            document.addEventListener('mouseup', handleSliderEnd);
-            document.addEventListener('touchmove', handleSliderMove);
-            document.addEventListener('touchend', handleSliderEnd);
-            
-            // Trigger initial move
-            if (e.type === 'touchstart') {
-                handleSliderMove(e.touches[0]);
-            } else {
-                handleSliderMove(e);
-            }
-        }
-        
-        // Add event listeners for slider
-        sliderHandle.addEventListener('mousedown', handleSliderStart);
-        sliderHandle.addEventListener('touchstart', handleSliderStart);
-        
-        // Add click handling for the container
-        beforeAfterContainer.addEventListener('click', (e) => {
-            if (isDragging) return; // Prevent conflict with dragging
-            
-            const containerRect = beforeAfterContainer.getBoundingClientRect();
-            const xPosition = e.clientX - containerRect.left;
-            const percentage = (xPosition / containerRect.width) * 100;
-            
-            afterImage.style.width = `${percentage}%`;
-            sliderHandle.style.left = `${percentage}%`;
-        });
-        
-        // Initialize slider to 50%
-        afterImage.style.width = '50%';
-        sliderHandle.style.left = '50%';
-        
-        // Plan Builder Selection Handlers
-        document.querySelectorAll('.fitness-level').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.fitness-level').forEach(b => {
-                    b.classList.remove('bg-primary', 'text-white');
-                    b.classList.add('bg-dark', 'hover:bg-gray-700');
-                });
-                this.classList.add('bg-primary', 'text-white');
-                this.classList.remove('bg-dark', 'hover:bg-gray-700');
+            // Add active state to clicked button
+            this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('bg-dark', 'hover:bg-gray-700'));
             });
         });
         
-        document.querySelectorAll('.diet-type').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.diet-type').forEach(b => {
-                    b.classList.remove('bg-primary', 'text-white');
-                    b.classList.add('bg-dark', 'hover:bg-gray-700');
-                });
-                this.classList.add('bg-primary', 'text-white');
-                this.classList.remove('bg-dark', 'hover:bg-gray-700');
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
             });
         });
         
-        document.querySelectorAll('.time-available').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.time-available').forEach(b => {
-                    b.classList.remove('bg-primary', 'text-white');
-                    b.classList.add('bg-dark', 'hover:bg-gray-700');
-                });
-                this.classList.add('bg-primary', 'text-white');
-                this.classList.remove('bg-dark', 'hover:bg-gray-700');
+        // Fix any broken image URLs
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                if (!img.complete || img.naturalHeight === 0) {
+                    img.src = img.src; // Reload broken images
+                }
             });
         });
         
-        document.querySelectorAll('.goal').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.goal').forEach(b => {
-                    b.classList.remove('bg-primary', 'text-white');
-                    b.classList.add('bg-dark', 'hover:bg-gray-700');
+        // Add form validation
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const requiredInputs = form.querySelectorAll('input[required], textarea[required]');
+                let isValid = true;
+                
+                requiredInputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.classList.add('border-red-500');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('border-red-500');
+                    }
                 });
-                this.classList.add('bg-primary', 'text-white');
-                this.classList.remove('bg-dark', 'hover:bg-gray-700');
+                
+                if (isValid) {
+                    // Show success message or redirect
+                    alert('Thank you for your submission! We will get back to you soon.');
+                }
             });
         });
-        
-        document.querySelectorAll('.timeframe').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.timeframe').forEach(b => {
-                    b.classList.remove('bg-primary', 'text-white');
-                    b.classList.add('bg-dark', 'hover:bg-gray-700');
-                });
-                this.classList.add('bg-primary', 'text-white');
-                this.classList.remove('bg-dark', 'hover:bg-gray-700');
-            });
-        });
-<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px; position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle; display: inline-block; margin-right: 3px; filter: brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff; text-decoration: underline;" target="_blank">DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff; text-decoration: underline;" target="_blank">Remix</a></p>
+</body>
 </html>
