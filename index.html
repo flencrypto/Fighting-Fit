@@ -204,8 +204,8 @@
 </head>
 <body class="bg-dark text-white">
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/yournumber" class="whatsapp-float">
-        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/1234567890" class="whatsapp-float">
+<i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- Navigation -->
@@ -644,8 +644,8 @@
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Any injuries or limitations?</label>
-                            <textarea class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" rows="3" placeholder="E.g. Bad knee, shoulder pain, etc."></textarea>
-                        </div>
+        <textarea class="w-full bg-darker border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" rows="3" placeholder="E.g. Bad knee, shoulder pain, etc."></textarea>
+</div>
                         
                         <div class="flex justify-between">
                             <button onclick="prevStep(2)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
@@ -684,8 +684,8 @@
                         
                         <div class="mb-8">
                             <label class="block text-gray-300 mb-4">Email Address</label>
-                            <input type="email" class="w-full bg-dark border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" placeholder="Enter your email to receive your plan">
-                        </div>
+                            <input type="email" class="w-full bg-darker border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary" placeholder="Enter your email to receive your plan">
+</div>
                         
                         <div class="flex flex-col space-y-4">
                             <button class="bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold transition flex items-center justify-center">
@@ -1166,23 +1166,23 @@
                     <form class="space-y-6">
                         <div>
                             <label class="block text-gray-300 mb-2">Name</label>
-                            <input type="text" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
-                        </div>
+                        <input type="text" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary" required>
+</div>
                         
                         <div>
                             <label class="block text-gray-300 mb-2">Email</label>
-                            <input type="email" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
-                        </div>
+                        <input type="email" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
+</div>
                         
                         <div>
                             <label class="block text-gray-300 mb-2">Phone</label>
-                            <input type="tel" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
-                        </div>
+                        <input type="tel" class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary">
+</div>
                         
                         <div>
                             <label class="block text-gray-300 mb-2">Message</label>
-                            <textarea class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary" rows="5"></textarea>
-                        </div>
+                        <textarea class="w-full bg-darker border border-gray-700 rounded px-4 py-3 focus:outline-none focus:border-primary" rows="5" required></textarea>
+</div>
                         
                         <button class="w-full bg-primary hover:bg-red-600 text-white py-3 rounded font-bold transition">
                             SEND MESSAGE
@@ -1330,7 +1330,6 @@
             </div>
         </div>
     </footer>
-
     <script>
         // Mobile Menu Toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
@@ -1339,7 +1338,15 @@
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
-        
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
         // Plan Builder Steps Navigation
         function nextStep(next) {
             const currentStep = next - 1;
@@ -1370,10 +1377,17 @@
         classFilters.forEach(filter => {
             filter.addEventListener('click', () => {
                 // Update active filter
+                classFilters.forEach(f => {
+                    f.classList.remove('bg-primary', 'text-white');
+                    f.classList.add('bg-dark', 'hover:bg-gray-700');
+        });
+        
+        classFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Update active filter
                 classFilters.forEach(f => f.classList.remove('bg-primary', 'text-white'));
-                classFilters.forEach(f => f.classList.add('bg-dark', 'hover:bg-gray-700'));
                 filter.classList.add('bg-primary', 'text-white');
-                filter.classList.remove('bg-dark', 'hover:bg-gray-700');
+                filter.classList.remove('bg-dark', 'hover:bg-gray-700'));
                 
                 // Filter classes
                 const filterValue = filter.textContent.trim().toLowerCase();
@@ -1392,99 +1406,93 @@
                 });
             });
         });
+        
         // Before/After Slider
         const beforeAfterContainer = document.querySelector('.before-after-container');
         const afterImage = document.querySelector('.after-image');
         const sliderHandle = document.querySelector('.slider-handle');
         
         let isDragging = false;
+        sliderHandle.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            e.preventDefault();
+        });
         
-        function handleSliderMove(e) {
+        document.addEventListener('mousemove', (e) => {
             if (!isDragging) return;
             
             const containerRect = beforeAfterContainer.getBoundingClientRect();
-            let x = e.clientX || (e.touches && e.touches[0].clientX);
+            const x = e.clientX - containerRect.left;
+            const percentage = (x / containerRect.width) * 100;
+            const clampedPercentage = Math.max(0, Math.min(100, percentage));
             
-            if (!x) return;
-            
-            x = Math.max(containerRect.left, Math.min(x, containerRect.right));
-            const percentage = (x - containerRect.left) / containerRect.width * 100;
-            
-            afterImage.style.width = `${percentage}%`;
-            sliderHandle.style.left = `${percentage}%`;
-        }
+            afterImage.style.width = `${clampedPercentage}%`;
+            sliderHandle.style.left = `${clampedPercentage}%`;
+        });
         
-        function startDragging(e) {
-            isDragging = true;
-            e.preventDefault();
-        }
-        
-        function stopDragging() {
+        document.addEventListener('mouseup', () => {
             isDragging = false;
-        }
+        });
         
-        // Mouse events
-        sliderHandle.addEventListener('mousedown', startDragging);
-        document.addEventListener('mousemove', handleSliderMove);
-        document.addEventListener('mouseup', stopDragging);
+        // Close slider when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!beforeAfterContainer.contains(e.target)) {
+                isDragging = false;
+            }
+        });
         
-        // Touch events for mobile
-        sliderHandle.addEventListener('touchstart', startDragging);
-        document.addEventListener('touchmove', handleSliderMove);
-        document.addEventListener('touchend', stopDragging);
-        
-        // Plan Builder Button Interactions
-        const fitnessLevelButtons = document.querySelectorAll('.fitness-level');
-        const dietTypeButtons = document.querySelectorAll('.diet-type');
-        const timeAvailableButtons = document.querySelectorAll('.time-available');
+        // Form button interactions
+        const fitnessButtons = document.querySelectorAll('.fitness-level');
+        const dietButtons = document.querySelectorAll('.diet-type');
+        const timeButtons = document.querySelectorAll('.time-available');
         const goalButtons = document.querySelectorAll('.goal');
         const timeframeButtons = document.querySelectorAll('.timeframe');
         
-        function handleButtonSelection(buttons, activeClass = 'bg-primary text-white') {
-            buttons.forEach(button => {
-                button.addEventListener('click', () => {
-                    buttons.forEach(btn => {
-                        btn.classList.remove('bg-primary', 'text-white');
-                        btn.classList.add('bg-dark', 'hover:bg-gray-700');
-                    });
-                    button.classList.add('bg-primary', 'text-white');
-                    button.classList.remove('bg-dark', 'hover:bg-gray-700');
+        // Fitness level buttons
+        fitnessButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                fitnessButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-dark', 'hover:bg-gray-700'));
                 });
             });
-        }
-        
-        handleButtonSelection(fitnessLevelButtons);
-        handleButtonSelection(dietTypeButtons);
-        handleButtonSelection(timeAvailableButtons);
-        handleButtonSelection(goalButtons);
-        handleButtonSelection(timeframeButtons);
-        
-        // Form submission
-        const formButtons = document.querySelectorAll('#step-4 button');
-        formButtons.forEach(button => {
-            button.addEventListener('click', (e) => {
-                if (button.textContent.includes('GET MY PLAN')) {
-                    e.preventDefault();
-                    alert('Your personalized plan has been sent to your email! Check your inbox shortly.');
-                } else if (button.textContent.includes('BOOK INTRO SESSION')) {
-                    e.preventDefault();
-                    alert('Redirecting to booking calendar...');
-                } else if (button.textContent.includes('JOIN WHATSAPP GROUP')) {
-                    e.preventDefault();
-                    alert('Opening WhatsApp group link...');
-                }
+            
+            // Diet type buttons
+        dietButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                dietButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                });
             });
-        });
-        
-        // Contact form submission
-        const contactForm = document.querySelector('form');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you for your message! We will get back to you within 24 hours.');
-            contactForm.reset();
-        });
-        
-        // Smooth scrolling for navigation links
+            
+            // Time available buttons
+        timeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                dietButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('bg-dark', 'hover:bg-gray-700'));
+            });
+            button.classList.add('bg-primary', 'text-white');
+            button.classList.remove('bg-dark', 'hover:bg-gray-700'));
+            });
+            
+            // Goal buttons
+        goalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                goalButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('bg-dark', 'hover:bg-gray-700'));
+            });
+            
+            // Timeframe buttons
+        timeframeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                timeframeButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                });
+            });
+            
+            // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1498,12 +1506,107 @@
             });
         });
         
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+        // Form validation for email input
+        const emailInput = document.querySelector('input[type="email"]');
+        if (emailInput) {
+            emailInput.addEventListener('blur', function() {
+                const email = this.value;
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email && !emailPattern.test(email)) {
+                    this.classList.add('border-red-500');
+                } else {
+                    this.classList.remove('border-red-500');
+                }
+            });
+        }
+    </script>
+own', (e) => {
+            isDragging = true;
+            e.preventDefault();
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            const containerRect = beforeAfterContainer.getBoundingClientRect();
+            const x = e.clientX - containerRect.left;
+            const percentage = (x / containerRect.width) * 100;
+            const clampedPercentage = Math.max(0, Math.min(100, percentage));
+            
+            afterImage.style.width = `${clampedPercentage}%`;
+            sliderHandle.style.left = `${clampedPercentage}%`;
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+        
+        // Close slider when clicking outside
+        document.addEventListener('click', (e) => {
+                if (!beforeAfterContainer.contains(e.target)) {
+                    isDragging = false;
+                }
+            });
+            
+            // Form button interactions
+            const fitnessButtons = document.querySelectorAll('.fitness-level');
+            const dietButtons = document.querySelectorAll('.diet-type');
+            const timeButtons = document.querySelectorAll('.time-available');
+            const goalButtons = document.querySelectorAll('.goal');
+            const timeframeButtons = document.querySelectorAll('.timeframe');
+            
+            // Fitness level buttons
+            fitnessButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    fitnessButtons.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('bg-dark', 'hover:bg-gray-700');
+            });
+            button.classList.add('bg-primary', 'text-white');
+            button.classList.remove('bg-dark', 'hover:bg-gray-700');
             });
         });
-<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p>
+        
+        // Diet type buttons
+        dietButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                dietButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                });
+            });
+            
+            // Time available buttons
+            timeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    dietButtons.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('bg-dark', 'hover:bg-gray-700');
+            });
+            button.classList.add('bg-primary', 'text-white');
+            button.classList.remove('bg-dark', 'hover:bg-gray-700'));
+        });
+        
+        // Goal buttons
+        goalButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    goalButtons.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                        b.classList.add('bg-dark', 'hover:bg-gray-700'));
+            });
+            button.classList.add('bg-primary', 'text-white');
+            button.classList.remove('bg-dark', 'hover:bg-gray-700'));
+                });
+            });
+            
+            // Timeframe buttons
+            timeframeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    timeframeButtons.forEach(b => {
+                        b.classList.remove('bg-primary', 'text-white');
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 </html>
