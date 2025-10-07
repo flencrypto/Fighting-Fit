@@ -204,11 +204,10 @@
 </head>
 <body class="bg-dark text-white">
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/yournumber" class="whatsapp-float">
+    <a href="https://wa.me/441234567890" class="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
     </a>
-
-    <!-- Navigation -->
+<!-- Navigation -->
     <nav class="bg-darker py-4 px-6 shadow-lg sticky top-0 z-50">
         <div class="container mx-auto flex justify-between items-center">
             <div class="flex items-center">
@@ -533,13 +532,12 @@
                             <button disabled class="bg-gray-600 text-gray-300 px-6 py-2 rounded-full font-bold cursor-not-allowed">
                                 BACK
                             </button>
-                            <button onclick="nextStep(2)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition hovered-element">
+                            <button onclick="nextStep(2)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
                                 NEXT
                             </button>
                         </div>
-</div>
-                    
-                    <!-- Step 2 -->
+                    </div>
+<!-- Step 2 -->
                     <div id="step-2" class="step hidden">
                         <h3 class="impact-text text-xl mb-6">YOUR LIFESTYLE & GOALS</h3>
                         
@@ -597,13 +595,12 @@
                             <button onclick="prevStep(1)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
                                 BACK
                             </button>
-                            <button onclick="nextStep(3)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition hovered-element">
+                            <button onclick="nextStep(3)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
                                 NEXT
                             </button>
                         </div>
-</div>
-                    
-                    <!-- Step 3 -->
+                    </div>
+<!-- Step 3 -->
                     <div id="step-3" class="step hidden">
                         <h3 class="impact-text text-xl mb-6">TIMEFRAME & COMMITMENT</h3>
                         
@@ -648,13 +645,12 @@
                             <button onclick="prevStep(2)" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-full font-bold transition">
                                 BACK
                             </button>
-                            <button onclick="nextStep(4)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition hovered-element">
+                            <button onclick="nextStep(4)" class="bg-primary hover:bg-red-600 text-white px-6 py-2 rounded-full font-bold transition">
                                 NEXT
                             </button>
                         </div>
-</div>
-                    
-                    <!-- Step 4 -->
+                    </div>
+<!-- Step 4 -->
                     <div id="step-4" class="step hidden">
                         <h3 class="impact-text text-xl mb-6">REVIEW YOUR PLAN</h3>
                         
@@ -1455,33 +1451,34 @@
         handleButtonSelection(timeAvailableButtons);
         handleButtonSelection(goalButtons);
         handleButtonSelection(timeframeButtons);
-        
         // Form submission
         const formButtons = document.querySelectorAll('#step-4 button');
-        formButtons.forEach(button => {
-            button.addEventListener('click', (e) => {
-                if (button.textContent.includes('GET MY PLAN')) {
-                    e.preventDefault();
-                    alert('Your personalized plan has been sent to your email! Check your inbox shortly.');
-                } else if (button.textContent.includes('BOOK INTRO SESSION')) {
-                    e.preventDefault();
-                    alert('Redirecting to booking calendar...');
-                } else if (button.textContent.includes('JOIN WHATSAPP GROUP')) {
-                    e.preventDefault();
-                    alert('Opening WhatsApp group link...');
-                }
+        if (formButtons.length > 0) {
+            formButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (button.textContent.includes('GET MY PLAN')) {
+                        e.preventDefault();
+                        alert('Your personalized plan has been sent to your email! Check your inbox shortly.');
+                    } else if (button.textContent.includes('BOOK INTRO SESSION')) {
+                        e.preventDefault();
+                        alert('Redirecting to booking calendar...');
+                    } else if (button.textContent.includes('JOIN WHATSAPP GROUP')) {
+                        e.preventDefault();
+                        alert('Opening WhatsApp group link...');
+                    }
+                });
             });
-        });
-        
+        }
         // Contact form submission
         const contactForm = document.querySelector('form');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Thank you for your message! We will get back to you within 24 hours.');
-            contactForm.reset();
-        });
-        
-        // Smooth scrolling for navigation links
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you within 24 hours.');
+                contactForm.reset();
+            });
+        }
+// Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -1494,13 +1491,13 @@
                 }
             });
         });
-        
         // Close mobile menu when clicking on a link
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
             });
         });
-<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p>
+    </script>
+    <p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=flen-crypto/soragram" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p>
 </body>
 </html>
